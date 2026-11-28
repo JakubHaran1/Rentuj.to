@@ -28,7 +28,7 @@ function Header({ isDarkMode, setIsDarkMode }: HeaderProps) {
           to="/"
           aria-label="Rentuj.to.pl home"
         >
-          rentuj.to<span className="text-[#2f80ed]">.to</span>
+          rentuj<span className="text-[#2f80ed]">.to</span>
         </Link>
 
         <nav

@@ -15,5 +15,6 @@ export interface GalleryImage {
   pk: number | string;
   img: string;
   is_main: boolean;
+  position: number;
   file?: File;
 }

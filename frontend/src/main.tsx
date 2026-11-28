@@ -1,4 +1,12 @@
+// Import Swiper styles
+import "swiper/css";
+import "swiper/css/effect-fade";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+
+import "yet-another-react-lightbox/styles.css";
 import "./index.css";
+
 import App from "./App.tsx";
 
 import { StrictMode } from "react";

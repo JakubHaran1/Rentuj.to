@@ -32,11 +32,12 @@ function ImgInputGallery({
 
   const onAddImg = useCallback(
     (files: File[]) => {
-      const acceptedImg = files.map((file) => ({
+      const acceptedImg = files.map((file, index) => ({
         pk: crypto.randomUUID(),
         file,
         img: URL.createObjectURL(file),
         is_main: false,
+        position: imgs.length + index,
       }));
       if (imgs.length + acceptedImg.length > MAX_PROPERTY_IMAGES) {
         setErrorGallery(`You can't select ${MAX_PROPERTY_IMAGES} photos`);
@@ -66,7 +67,12 @@ function ImgInputGallery({
     }
 
     reordered.splice(newIndex, 0, movedImage);
-    setImgs(reordered);
+    setImgs(
+      reordered.map((image, position) => ({
+        ...image,
+        position,
+      })),
+    );
   };
 
   function handleCropSave(updatedImage: GalleryImage) {

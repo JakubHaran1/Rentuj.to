@@ -24,12 +24,6 @@ import {
   VIEWED_LISTINGS_KEY,
 } from "./services/RentalService";
 
-// Import Swiper styles
-import "swiper/css";
-import "swiper/css/effect-fade";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(
     () => window.localStorage.getItem("theme") === "dark",

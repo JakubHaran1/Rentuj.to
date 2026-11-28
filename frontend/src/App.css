@@ -220,3 +220,6 @@ a {
   width: 12px !important;
   height: 12px !important;
 }
+.yarl__carousel.yarl__carousel_with_slides {
+  background-color: oklch(12.9% 0.042 264.695);
+}
