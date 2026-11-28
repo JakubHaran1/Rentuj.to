@@ -8,6 +8,16 @@ import type {
   ListingFilterNameType,
 } from "../types/propertyTypes";
 
+export const MAX_SAVED_LISTINGS = 20;
+export const MAX_VIEWED_LISTINGS = 10;
+
+export const FAVOURITE_IDS_KEY = "favPks";
+export const FAVOURITE_LISTINGS_KEY = "favObj";
+
+export const VIEWED_IDS_KEY = "viewedPks";
+export const VIEWED_LISTINGS_KEY = "viewedObj";
+
+export const LISTINGS_STORAGE_CHANGED = "listings-storage-changed";
 export const RentalService = {
   // Listing helper functions
   prepareListingDataToSend(
@@ -147,32 +157,44 @@ export const RentalService = {
   },
 
   // Favourite related methods
-  getFavourite(): ListingDefaultType[] {
-    const fav = localStorage.getItem("rentals_fav");
-    return fav ? JSON.parse(fav) : [];
+  getFromLocalStorage<L>(localStorageKey: string): L | null {
+    const localEl = localStorage.getItem(localStorageKey);
+    if (!localEl || localEl.length === 0) return null;
+    return JSON.parse(localEl);
   },
 
-  getFavouriteIdList(): number[] {
-    const fav = localStorage.getItem("rentals_pks");
-    return fav ? JSON.parse(fav) : [];
-  },
-
-  saveFavourite(data: ListingDefaultType) {
-    const fav = this.getFavourite();
-
-    let fav_set;
-
-    if (fav.some((el) => el.pk === data.pk)) {
-      fav_set = fav.filter((el) => el.pk !== data.pk);
-    } else {
-      fav_set = [...fav, data];
+  saveListingLocalStorage(
+    data: ListingDefaultType,
+    listingObjKey: string,
+    listingPkKey: string,
+    maxel: number,
+    mode: "toggle" | "replace" = "toggle",
+  ) {
+    if (!Number.isInteger(maxel) || maxel < 1) {
+      throw new RangeError(
+        "Maximum saved listings must be a positive integer.",
+      );
     }
-    const fav_json = JSON.stringify(fav_set);
 
-    const fav_pks = fav_set.map((el) => el.pk);
-    const pks_json = JSON.stringify(fav_pks);
+    const storedListings =
+      this.getFromLocalStorage<ListingDefaultType[]>(listingObjKey);
 
-    localStorage.setItem("rentals_fav", fav_json);
-    localStorage.setItem("rentals_pks", pks_json);
+    const listings = storedListings ?? [];
+    const remainingListings = listings.filter(
+      (listing) => listing.pk !== data.pk,
+    );
+    const newListings =
+      mode === "toggle" && remainingListings.length !== listings.length
+        ? remainingListings
+        : [...remainingListings, data].slice(-maxel);
+
+    localStorage.setItem(listingObjKey, JSON.stringify(newListings));
+    localStorage.setItem(
+      listingPkKey,
+      JSON.stringify(newListings.map((listing) => listing.pk)),
+    );
+    window.dispatchEvent(
+      new CustomEvent(LISTINGS_STORAGE_CHANGED, { detail: listingObjKey }),
+    );
   },
 };

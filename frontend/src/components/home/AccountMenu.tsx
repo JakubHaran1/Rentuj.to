@@ -22,9 +22,7 @@ function AccountMenu({ openMenu, setOpenMenu }: AccountMenuProps) {
         className="flex cursor-pointer list-none items-center gap-2 rounded-lg p-1.5 hover:bg-[#dfe3e9] dark:hover:bg-slate-800"
         onClick={(event) => {
           event.preventDefault();
-          setOpenMenu((current) =>
-            current === "account" ? null : "account",
-          );
+          setOpenMenu((current) => (current === "account" ? null : "account"));
         }}
       >
         {user ? (
@@ -74,6 +72,7 @@ function AccountMenu({ openMenu, setOpenMenu }: AccountMenuProps) {
         <a className="account-menu__link" href="#settings">
           Settings
         </a>
+
         <button
           className="account-menu__link w-full text-left"
           onClick={handleLogout}

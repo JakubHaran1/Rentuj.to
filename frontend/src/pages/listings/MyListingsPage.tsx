@@ -1,11 +1,11 @@
 import type { ListingDefaultType } from "../../types/propertyTypes";
-import ListingBoxes from "../../components/rentals/ListingBoxes";
+import ListingBoxes from "../../components/listings/ListingBoxes";
 import { useEffect, useState } from "react";
 import { RentalService } from "../../services/RentalService";
 import { useUserContext } from "../../components/context/UserContext";
-import Button from "../../components/common/Button";
+import Button from "../../components/common/forms/Button";
 import { handleDrfGetError } from "../../services/helpers";
-import ErrorMessage from "../../components/common/ErrorMessage";
+import ErrorMessage from "../../components/common/forms/ErrorMessage";
 
 function MyListingPage() {
   const [properties, setProperties] = useState<ListingDefaultType[]>([]);

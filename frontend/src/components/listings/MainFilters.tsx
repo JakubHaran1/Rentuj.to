@@ -1,6 +1,6 @@
 import { useFormContext } from "react-hook-form";
 import type { SearchFiltersType } from "../../types/propertyTypes";
-import Input from "../common/Input";
+import Input from "../common/forms/Input";
 import BuildingType from "./BuildingType";
 
 type MainFiltersProps = {

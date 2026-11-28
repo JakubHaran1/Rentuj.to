@@ -19,6 +19,7 @@ type UserType = {
   avatar: string | FileList;
   last_login: string | null;
   created: string;
+  listings: number[];
 };
 
 type RegisterUserType = {

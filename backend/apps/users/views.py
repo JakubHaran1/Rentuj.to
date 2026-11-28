@@ -22,7 +22,7 @@ from .models import User
 
 
 class UserViewSet(ModelViewSet):
-    queryset: QuerySet[User] = User.objects.all()
+    queryset: QuerySet[User] = User.objects.prefetch_related("listings")
 
     def get_serializer_class(
         self,

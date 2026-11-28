@@ -216,3 +216,7 @@ a {
 .dark .map-preview {
   filter: brightness(0.78);
 }
+.swiper-pagination-bullet {
+  width: 12px !important;
+  height: 12px !important;
+}

@@ -1,7 +1,7 @@
-import Input from "../common/Input";
-import ErrorMessage from "../common/ErrorMessage";
+import Input from "../forms/Input";
+import ErrorMessage from "../forms/ErrorMessage";
 import Suggestions from "./Suggestions";
-import useSuggestions from "../../hooks/useSuggestions";
+import useSuggestions from "../../../hooks/useSuggestions";
 
 type SuggestionFieldProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,

@@ -1,8 +1,8 @@
 import { useParams } from "react-router-dom";
-import Button from "../../components/common/Button";
+import Button from "../../components/common/forms/Button";
 import { AuthService } from "../../services/authService";
 import { useState } from "react";
-import ErrorMessage from "../../components/common/ErrorMessage";
+import ErrorMessage from "../../components/common/forms/ErrorMessage";
 
 function ThanksPage() {
   const [detail, setDetail] = useState("");

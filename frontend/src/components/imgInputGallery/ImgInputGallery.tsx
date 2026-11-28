@@ -11,22 +11,22 @@ import DragItem from "./DragItem";
 import { isSortable } from "@dnd-kit/react/sortable";
 import ImgCropper from "./ImgCropper";
 import DragDropInput from "./DragDropInput";
-import ErrorMessage from "../common/ErrorMessage";
+import ErrorMessage from "../common/forms/ErrorMessage";
 
 const MAX_PROPERTY_IMAGES = 10;
-type ImgGalleryProps = {
+type ImgInputGalleryProps = {
   imgs: GalleryImage[];
   setImgs: Dispatch<SetStateAction<GalleryImage[]>>;
   croppedImgs: GalleryImage[];
   setCroppedImgs: Dispatch<SetStateAction<GalleryImage[]>>;
 };
 
-function ImgGallery({
+function ImgInputGallery({
   imgs,
   setImgs,
   croppedImgs,
   setCroppedImgs,
-}: ImgGalleryProps) {
+}: ImgInputGalleryProps) {
   const [isCropperOpen, setIsCropperOpen] = useState(false);
   const [errorGallery, setErrorGallery] = useState("");
 
@@ -162,4 +162,4 @@ function ImgGallery({
   );
 }
 
-export default ImgGallery;
+export default ImgInputGallery;

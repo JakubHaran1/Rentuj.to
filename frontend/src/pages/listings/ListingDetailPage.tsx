@@ -1,48 +1,103 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
-import { RentalService } from "../../services/RentalService";
+import {
+  FAVOURITE_IDS_KEY,
+  FAVOURITE_LISTINGS_KEY,
+  MAX_SAVED_LISTINGS,
+  MAX_VIEWED_LISTINGS,
+  VIEWED_IDS_KEY,
+  VIEWED_LISTINGS_KEY,
+  RentalService,
+} from "../../services/RentalService";
+
 import { AxiosError } from "axios";
 import { handleDrfGetError } from "../../services/helpers";
-import ErrorMessage from "../../components/common/ErrorMessage";
+import ErrorMessage from "../../components/common/forms/ErrorMessage";
 import Map from "../../components/common/Map";
 
 import type { ListingDefaultType } from "../../types/propertyTypes";
-import Button from "../../components/common/Button";
+import Button from "../../components/common/forms/Button";
+import { useUserContext } from "../../components/context/UserContext";
+import Slider from "../../components/galleryComponent/Slider";
 
 function RentalsDetailPage() {
   const { pk } = useParams();
   const [rentalError, setRentalError] = useState("");
-
+  const { user, authStatus } = useUserContext();
   const [rentalOffert, setRentalOffert] = useState<ListingDefaultType | null>(
     null,
   );
   const [isSaved, setIsSaved] = useState<boolean>(false);
+  const recordedViewedListing = useRef<number | null>(null);
+
   useEffect(() => {
-    async function handlegetListingDetail() {
+    let isCurrent = true;
+
+    async function handleGetListingDetail() {
       try {
         if (!pk) throw new AxiosError("No rental identifier");
         const resp = await RentalService.getListingDetail(pk);
 
+        if (!isCurrent) return;
+        setRentalError("");
         setRentalOffert(resp);
-        setIsSaved(RentalService.getFavouriteIdList().includes(Number(pk)));
+        const savedIds =
+          RentalService.getFromLocalStorage<number[]>(FAVOURITE_IDS_KEY) ?? [];
+        setIsSaved(savedIds.includes(Number(pk)));
       } catch (error: unknown) {
+        if (!isCurrent) return;
+        setRentalOffert(null);
         handleDrfGetError(error, setRentalError);
       }
     }
-    handlegetListingDetail();
+
+    recordedViewedListing.current = null;
+    handleGetListingDetail();
+
+    return () => {
+      isCurrent = false;
+    };
   }, [pk]);
 
-  const details = rentalOffert;
-  const mainImage = details?.apartment_photos[0]?.img;
+  useEffect(() => {
+    const currentListingId = Number(pk);
 
+    if (
+      !rentalOffert ||
+      rentalOffert.pk !== currentListingId ||
+      authStatus === "loading" ||
+      rentalOffert.owner.pk === user?.pk ||
+      recordedViewedListing.current === currentListingId
+    )
+      return;
+
+    RentalService.saveListingLocalStorage(
+      rentalOffert,
+      VIEWED_LISTINGS_KEY,
+      VIEWED_IDS_KEY,
+      MAX_VIEWED_LISTINGS,
+      "replace",
+    );
+    recordedViewedListing.current = currentListingId;
+  }, [authStatus, pk, rentalOffert, user?.pk]);
+
+  const details = rentalOffert;
   const handleSaveBtn = (
     event: React.MouseEvent<HTMLButtonElement>,
     rentalOffert: ListingDefaultType,
   ) => {
     event.preventDefault();
-    RentalService.saveFavourite(rentalOffert);
-    setIsSaved(RentalService.getFavouriteIdList().includes(rentalOffert.pk));
+    RentalService.saveListingLocalStorage(
+      rentalOffert,
+      FAVOURITE_LISTINGS_KEY,
+      FAVOURITE_IDS_KEY,
+      MAX_SAVED_LISTINGS,
+    );
+    const savedIds =
+      RentalService.getFromLocalStorage<number[]>(FAVOURITE_IDS_KEY) ?? [];
+    setIsSaved(savedIds.includes(rentalOffert.pk));
   };
+
   return (
     <section className="mt-10">
       {rentalError ? (
@@ -67,15 +122,9 @@ function RentalsDetailPage() {
         rounded-2xl border border-[#c2c9d2] bg-white
         dark:bg-slate-900 dark:border-slate-800"
         >
-          {/* Property image */}
           <div className="w-full md:w-[42%] shrink-0">
-            {mainImage ? (
-              <img
-                src={mainImage}
-                alt={rentalOffert.title}
-                className="h-64 md:h-full min-h-[320px] w-full
-              object-cover"
-              />
+            {rentalOffert.apartment_photos.length ? (
+              <Slider imgs={rentalOffert.apartment_photos} />
             ) : (
               <div
                 className="flex h-64 md:h-full min-h-[320px] w-full
@@ -87,7 +136,7 @@ function RentalsDetailPage() {
             )}
           </div>
           {/* Property information */}
-          <div className="flex flex-1 flex-col justify-center p-3 md:p-6">
+          <div className="flex flex-1 flex-col justify-start p-3 md:p-6">
             <button
               className="cursor-pointer p-0 self-end"
               onClick={(event) => handleSaveBtn(event, rentalOffert)}

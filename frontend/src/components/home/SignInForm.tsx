@@ -1,12 +1,12 @@
 import axios from "axios";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { AuthService } from "../../services/authService";
-import Button from "../common/Button";
 import type { LoginCredentialsType } from "../../types/userTypes";
+import Button from "../common/forms/Button";
+import ErrorMessage from "../common/forms/ErrorMessage";
+import Input from "../common/forms/Input";
 import { useUserContext } from "../context/UserContext";
-import { useState } from "react";
-import Input from "../common/Input";
-import ErrorMessage from "../common/ErrorMessage";
 
 type SignInFormProps = {
   isOpen: boolean;

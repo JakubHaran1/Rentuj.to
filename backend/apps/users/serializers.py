@@ -1,6 +1,6 @@
 import hashlib
 
-from rest_framework.serializers import EmailField, ModelSerializer, Serializer, ImageField
+from rest_framework.serializers import EmailField, ModelSerializer, Serializer, ImageField, PrimaryKeyRelatedField
 from rest_framework.fields import CharField, DateField
 from .models import User, UserImg
 from rest_framework.exceptions import ValidationError
@@ -33,11 +33,12 @@ class UserImgSerializer(ModelSerializer):
 
 class UserSerializer(ModelSerializer):
     avatar = UserImgSerializer(many=True, read_only=True)
+    listings = PrimaryKeyRelatedField(many=True, read_only=True)
 
     class Meta:
         model = User
         fields = ["pk", "name", "second_name", "email", "user_type",
-                  "avatar", "last_login", "created"]
+                  "avatar", "last_login", "created", "listings"]
 
 
 class UserCreateSerializer(ModelSerializer):

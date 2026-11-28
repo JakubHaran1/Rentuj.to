@@ -1,11 +1,11 @@
 import type { ListingDefaultType } from "../../types/propertyTypes";
-import ListingBoxes from "../../components/rentals/ListingBoxes";
+import ListingBoxes from "../../components/listings/ListingBoxes";
 import { useEffect, useState } from "react";
 import { RentalService } from "../../services/RentalService";
 
-import Button from "../../components/common/Button";
+import Button from "../../components/common/forms/Button";
 import { handleDrfGetError } from "../../services/helpers";
-import ErrorMessage from "../../components/common/ErrorMessage";
+import ErrorMessage from "../../components/common/forms/ErrorMessage";
 import { useSearchParams } from "react-router-dom";
 import Search from "../../components/common/Search";
 

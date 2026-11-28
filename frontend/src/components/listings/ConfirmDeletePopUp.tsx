@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { ListingDefaultType } from "../../types/propertyTypes";
-import Button from "../common/Button";
+import Button from "../common/forms/Button";
 
 type ConfirmDeletePopUpProps = {
   setListingToDelete: Dispatch<SetStateAction<ListingDefaultType | null>>;

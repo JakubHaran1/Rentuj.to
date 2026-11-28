@@ -1,6 +1,6 @@
 import Search from "../components/common/Search";
 import Map from "../components/common/Map";
-import Button from "../components/common/Button";
+import Button from "../components/common/forms/Button";
 // import { useEffect, useState } from "react";
 // import { PropertiesService } from "../services/propertiesService";
 // import type { PropertyDetailType } from "../types";

@@ -9,7 +9,7 @@ import type {
 
 import { RentalService } from "../../services/RentalService";
 
-import CreateListingForm from "../../components/createListings/CreateListingForm";
+import CreateListingForm from "../../components/listings/CreateListingForm";
 function CreateListing() {
   const [imgs, setImgs] = useState<GalleryImage[]>([]);
   const [croppedImgs, setCroppedImgs] = useState<GalleryImage[]>([]);

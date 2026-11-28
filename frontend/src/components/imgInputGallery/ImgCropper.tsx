@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Cropper, { type Area, type Point } from "react-easy-crop";
 import type { GalleryImage } from "../../types/imgTypes";
-import ErrorMessage from "../common/ErrorMessage";
+import ErrorMessage from "../common/forms/ErrorMessage";
 
 type ImgCropperProps = {
   images: GalleryImage[];

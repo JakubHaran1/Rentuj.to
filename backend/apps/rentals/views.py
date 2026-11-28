@@ -18,7 +18,7 @@ from .serializers import (
 class ListingViewSet(ModelViewSet):
 
     queryset = Listing.objects.select_related("owner").filter(is_active=True).prefetch_related(
-        "apartment_photos", "property_filters__rental_filter"
+        "apartment_photos", "property_filters__rental_filter", "owner__listings"
     )
 
     serializer_class = ListingSerializer

@@ -65,6 +65,7 @@ class ListingViewTest(TestCase):
             )
         )
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["owner"]["listings"], [self.listing.pk])
 
     def test_returning_only_active_listings(self):
         no_active_listing = Listing.objects.create(

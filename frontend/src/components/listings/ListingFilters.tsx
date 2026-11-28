@@ -6,7 +6,7 @@ import type {
 } from "../../types/propertyTypes";
 import { RentalService } from "../../services/RentalService";
 import { handleDrfGetError } from "../../services/helpers";
-import ErrorMessage from "../common/ErrorMessage";
+import ErrorMessage from "../common/forms/ErrorMessage";
 
 type ListingFiltersProps = {
   children?: ReactNode;

@@ -1,11 +1,11 @@
 import type React from "react";
 import { useState } from "react";
-import Button from "../common/Button";
+import { Link } from "react-router-dom";
+import Button from "../common/forms/Button";
+import { useUserContext } from "../context/UserContext";
+import AccountMenu from "./AccountMenu";
 import SignInForm from "./SignInForm";
 import SignUpForm from "./SignUpForm";
-import AccountMenu from "./AccountMenu";
-import { useUserContext } from "../context/UserContext";
-import { Link } from "react-router-dom";
 
 type HeaderProps = {
   isDarkMode: boolean;
@@ -23,24 +23,18 @@ function Header({ isDarkMode, setIsDarkMode }: HeaderProps) {
   return (
     <header className="border-b border-[#c2c9d2] bg-[#e9edf2] dark:border-slate-800 dark:bg-slate-900">
       <div className="mx-auto flex w-[min(90%,1440px)] flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
-        <a
+        <Link
           className="shrink-0 text-xl font-bold tracking-tight text-[#16324f] dark:text-white"
-          href="#home"
+          to="/"
           aria-label="Rentuj.to.pl home"
         >
-          rentuj.to<span className="text-[#2f80ed]">.pl</span>
-        </a>
+          rentuj.to<span className="text-[#2f80ed]">.to</span>
+        </Link>
 
         <nav
           className="order-3 flex w-full items-center gap-6 overflow-x-auto pb-1 text-sm font-medium text-[#6b7280] md:order-none md:w-auto md:pb-0"
           aria-label="Main navigation"
         >
-          <Link
-            className="whitespace-nowrap text-[#16324f] dark:text-white"
-            to="/"
-          >
-            Home
-          </Link>
           <Link
             className="whitespace-nowrap hover:text-[#2f80ed] dark:text-white"
             to="/my-listings"
@@ -50,7 +44,7 @@ function Header({ isDarkMode, setIsDarkMode }: HeaderProps) {
 
           <Link
             className="whitespace-nowrap text-[#16324f] dark:text-white"
-            to="#saved"
+            to="/saved"
           >
             Saved
           </Link>

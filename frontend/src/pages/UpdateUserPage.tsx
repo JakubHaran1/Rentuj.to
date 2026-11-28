@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
-import Button from "../components/common/Button";
-import Input from "../components/common/Input";
-import ErrorMessage from "../components/common/ErrorMessage";
+import Button from "../components/common/forms/Button";
+import Input from "../components/common/forms/Input";
+import ErrorMessage from "../components/common/forms/ErrorMessage";
 import { useUserContext } from "../components/context/UserContext";
 import type { EditUserType } from "../types/userTypes";
 import { AuthService } from "../services/authService";

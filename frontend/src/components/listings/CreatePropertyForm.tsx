@@ -1,9 +1,9 @@
 import { Controller, useFormContext } from "react-hook-form";
 import type { ListingCreateType } from "../../types/propertyTypes";
-import Input from "../common/Input";
+import Input from "../common/forms/Input";
 import BuildingType from "./BuildingType";
 
-import SuggestionField from "../suggestions/SuggestionField";
+import SuggestionField from "../common/suggestions/SuggestionField";
 
 function CreatePropertyForm() {
   const formCreate = useFormContext<ListingCreateType>();

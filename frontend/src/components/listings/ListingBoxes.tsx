@@ -1,8 +1,9 @@
 import { useState } from "react";
 import type { ListingDefaultType } from "../../types/propertyTypes";
-import Button from "../common/Button";
+import Button from "../common/forms/Button";
 import ConfirmDeletePopUp from "./ConfirmDeletePopUp";
 import { useNavigate } from "react-router-dom";
+
 type ListingBoxesProps = {
   boxType?: string;
   boxData: ListingDefaultType[];

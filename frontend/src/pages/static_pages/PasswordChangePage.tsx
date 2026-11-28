@@ -1,5 +1,5 @@
-import Button from "../../components/common/Button";
-import Input from "../../components/common/Input";
+import Button from "../../components/common/forms/Button";
+import Input from "../../components/common/forms/Input";
 import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import { AuthService } from "../../services/authService";

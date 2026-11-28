@@ -9,6 +9,7 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from rest_framework.test import APIClient
 from common import user_password_reset_token_generator
+from apps.rentals.models import BuildingType, Listing
 from .models import User
 
 from .tasks import test_task
@@ -108,6 +109,38 @@ class ActivationViewTest(TestCase):
             reverse("me")
         )
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["listings"], [])
+
+    def test_get_user_includes_only_own_listing_ids(self):
+        other_user = User.objects.create_user(
+            email="other@example.com",
+            password="test-password",
+            name="Other",
+            second_name="User",
+            birth_date=date(2000, 1, 1),
+        )
+
+        def create_listing(owner, is_active=True):
+            return Listing.objects.create(
+                owner=owner,
+                city="Warsaw",
+                street="Street",
+                square_meters=40,
+                building_type=BuildingType.APARTMENT_BUILDING,
+                price=1000,
+                is_active=is_active,
+            )
+
+        active = create_listing(self.user)
+        inactive = create_listing(self.user, is_active=False)
+        create_listing(other_user)
+        client = APIClient()
+        client.force_authenticate(user=self.user)
+
+        response = client.get(reverse("me"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertCountEqual(response.json()["listings"], [active.pk, inactive.pk])
 
     @override_settings(MEDIA_ROOT="/tmp/test-media")
     def test_img_upload_with_correct_dimensions_when_old_img_doesnt_exsist(self):

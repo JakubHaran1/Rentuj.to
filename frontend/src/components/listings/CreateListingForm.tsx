@@ -5,10 +5,10 @@ import type {
   ListingCreateType,
   PropertyCoordinatesType,
 } from "../../types/propertyTypes";
-import Input from "../common/Input";
-import ImgGallery from "../imgGallery/ImgGallery";
-import Button from "../common/Button";
-import ErrorMessage from "../common/ErrorMessage";
+import Input from "../common/forms/Input";
+import ImgInputGallery from "../imgInputGallery/ImgInputGallery";
+import Button from "../common/forms/Button";
+import ErrorMessage from "../common/forms/ErrorMessage";
 import { handleDrfPostError } from "../../services/helpers";
 import { GeoService } from "../../services/geoService";
 import type { GalleryImage } from "../../types/imgTypes";
@@ -187,7 +187,7 @@ function CreateListingForm({
         </div>
       </fieldset>
       <ListingFilters />
-      <ImgGallery
+      <ImgInputGallery
         imgs={imgs}
         setImgs={setImgs}
         croppedImgs={croppedImgs}

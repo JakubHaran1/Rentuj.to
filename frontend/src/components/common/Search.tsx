@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import Button from "./Button";
-import ListingFilters from "../createListings/ListingFilters";
-import MainFilters from "../createListings/MainFilters";
+import Button from "./forms/Button";
+import ListingFilters from "../listings/ListingFilters";
+import MainFilters from "../listings/MainFilters";
 import { FormProvider, useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
 import type {
@@ -10,7 +10,7 @@ import type {
 } from "../../types/propertyTypes";
 
 import { Controller } from "react-hook-form";
-import SuggestionField from "../suggestions/SuggestionField";
+import SuggestionField from "./suggestions/SuggestionField";
 
 type searchProps = {
   queryString?: string;
