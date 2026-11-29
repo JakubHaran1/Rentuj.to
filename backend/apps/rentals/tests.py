@@ -93,6 +93,48 @@ class ListingViewTest(TestCase):
         self.assertEqual(len(listings), 1)
         self.assertEqual(listings[0]["pk"], self.listing.pk)
 
+    def test_map_returns_only_active_listings_inside_bounds(self):
+        self.listing.latitude, self.listing.longitude = 52.0, 21.0
+        self.listing.save()
+        for latitude, longitude, active in [
+            (53.0, 21.0, True), (52.0, 22.0, True),
+            (52.0, 21.0, False), (None, None, True),
+        ]:
+            Listing.objects.create(
+                city="Warszawa", street="Test", square_meters=30,
+                owner=self.user, building_type=BuildingType.APARTMENT_BUILDING,
+                price=1000, latitude=latitude, longitude=longitude, is_active=active,
+            )
+        response = self.client.get(reverse("listing-map"), {
+            "south": 52, "north": 52.5, "west": 20, "east": 21,
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([item["pk"] for item in response.json()], [self.listing.pk])
+
+    def test_map_handles_bounds_crossing_antimeridian(self):
+        self.listing.latitude, self.listing.longitude = 0, 179
+        self.listing.save()
+        other = Listing.objects.create(
+            city="Test", street="Test", square_meters=30, owner=self.user,
+            building_type=BuildingType.APARTMENT_BUILDING, price=1000,
+            latitude=0, longitude=-179,
+        )
+        response = self.client.get(reverse("listing-map"), {
+            "south": -10, "north": 10, "west": 170, "east": -170,
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertCountEqual([item["pk"] for item in response.json()], [self.listing.pk, other.pk])
+
+    def test_map_rejects_invalid_bounds(self):
+        for bounds in [
+            {}, {"south": 1, "north": 0, "west": 0, "east": 1},
+            {"south": -91, "north": 0, "west": 0, "east": 1},
+            {"south": 0, "north": 1, "west": "nan", "east": 1},
+            {"south": 0, "north": 1, "west": 0, "east": 181},
+        ]:
+            with self.subTest(bounds=bounds):
+                self.assertEqual(self.client.get(reverse("listing-map"), bounds).status_code, 400)
+
     def test_create_listing_by_user_from_request(self):
         self.client.force_login(self.user)
         data = {

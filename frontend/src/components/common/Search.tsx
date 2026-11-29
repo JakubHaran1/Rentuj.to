@@ -9,7 +9,6 @@ import type {
   SearchFiltersType,
 } from "../../types/propertyTypes";
 
-import { Controller } from "react-hook-form";
 import SuggestionField from "./suggestions/SuggestionField";
 
 type searchProps = {
@@ -98,27 +97,23 @@ function Search({ queryString }: searchProps) {
             className="rounded-xl border border-[#c2c9d2] bg-[#e9edf2] p-4 shadow-sm sm:grid-cols-2  dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="relative mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
-              <Controller
-                name="mainFilters.search"
-                control={searchForm.control}
-                rules={{ required: "Location field is required" }}
-                render={({ field, fieldState }) => (
-                  <SuggestionField
-                    className="min-w-0"
-                    label="Location"
-                    type=""
-                    value={field.value ?? ""}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                    name={field.name ?? ""}
-                    inputRef={field.ref}
-                    error={fieldState.error?.message}
-                    placeholder="Pass city or street where you would like to live"
-                  />
-                )}
+              <SuggestionField
+                registration={searchForm.register("mainFilters.search", {
+                  required: "This file is required",
+                })}
+                onSuggestionSelect={(suggestion) => {
+                  searchForm.setValue("mainFilters.search", suggestion, {
+                    shouldDirty: true,
+                  });
+                }}
+                className="min-w-0"
+                label="Location"
+                type=""
+                error={searchForm.formState.errors.mainFilters?.search?.message}
+                placeholder="Pass city or street where you would like to live"
               />
 
-              <Button className="min-w-0" type="submit">
+              <Button className="min-w-0 rounded-lg px-4 py-2.5" type="submit">
                 Search rentals
               </Button>
             </div>

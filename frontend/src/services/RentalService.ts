@@ -11,8 +11,8 @@ import type {
 export const MAX_SAVED_LISTINGS = 20;
 export const MAX_VIEWED_LISTINGS = 10;
 
-export const FAVOURITE_IDS_KEY = "favPks";
-export const FAVOURITE_LISTINGS_KEY = "favObj";
+export const SAVED_IDS_KEY = "favPks";
+export const SAVED_LISTINGS_KEY = "favObj";
 
 export const VIEWED_IDS_KEY = "viewedPks";
 export const VIEWED_LISTINGS_KEY = "viewedObj";

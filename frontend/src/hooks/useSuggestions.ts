@@ -5,7 +5,10 @@ import { handleDrfGetError } from "../services/helpers";
 
 type SuggestionType = "city" | "street" | "";
 
-export function formatSuggestions(data: GeoApiResponseType[], type: SuggestionType): string[] {
+export function formatSuggestions(
+  data: GeoApiResponseType[],
+  type: SuggestionType,
+): string[] {
   const results = data.map(({ properties: { city, street } }) => {
     if (type === "city") return city?.trim() ?? "";
     if (type === "street") return street?.trim() ?? "";

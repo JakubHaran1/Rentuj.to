@@ -69,11 +69,11 @@ function ThanksPage() {
       )}
       {error ? (
         <form onSubmit={onResendClick}>
-          <Button className="mt-5">Resend the verification link</Button>
+          <Button className="mt-5 rounded-lg px-4 py-2.5">Resend the verification link</Button>
         </form>
       ) : !detail ? (
         <form onSubmit={onActivationClick}>
-          <Button className="mt-5">Verify email address</Button>
+          <Button className="mt-5 rounded-lg px-4 py-2.5">Verify email address</Button>
         </form>
       ) : null}
     </section>

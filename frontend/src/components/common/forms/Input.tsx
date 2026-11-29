@@ -4,16 +4,14 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label?: string;
   ref?: Ref<HTMLInputElement>;
   error?: string;
-  labelClassName?: string;
 };
 
 const baseInputClassName =
-  "mt-1.5 w-full rounded-lg border border-[#c2c9d2] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#2f80ed] focus:ring-2 focus:ring-[#2f80ed]/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white";
+  "w-full rounded-lg border border-[#c2c9d2] bg-white text-sm outline-none focus:border-[#2f80ed] focus:ring-2 focus:ring-[#2f80ed]/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white";
 
 function Input({
   label = "",
   error,
-  labelClassName = "mt-4",
   className = "",
   id,
   type = "text",
@@ -34,7 +32,7 @@ function Input({
 
   return (
     <label
-      className={`block text-sm font-medium text-[#1f2937] dark:text-slate-200 ${labelClassName}`}
+      className="block text-sm font-medium text-[#1f2937] dark:text-slate-200"
       htmlFor={inputId}
     >
       {label}

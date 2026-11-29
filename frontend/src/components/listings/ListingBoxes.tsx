@@ -68,7 +68,7 @@ function ListingBoxes({
                               navigate(`/rental-edit/${listing.pk}`);
                             }}
                             aria-label={`Edit ${listing.title}`}
-                            className="!p-2"
+                            className="rounded-lg !p-2"
                             variant="secondary"
                           >
                             <i className="fa-solid fa-pen-to-square" />

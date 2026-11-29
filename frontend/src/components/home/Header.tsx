@@ -115,11 +115,12 @@ function Header({ isDarkMode, setIsDarkMode }: HeaderProps) {
             )}
           </button>
           {user ? (
-            <Button to="/listing-create" variant="primary">
+            <Button className="rounded-lg px-4 py-2.5" to="/listing-create" variant="primary">
               Add a listing
             </Button>
           ) : (
             <Button
+              className="rounded-lg px-4 py-2.5"
               onClick={() => {
                 const shouldOpenSignIn = openMenu !== "signin";
                 setLoginPrompt(shouldOpenSignIn ? "listing" : null);

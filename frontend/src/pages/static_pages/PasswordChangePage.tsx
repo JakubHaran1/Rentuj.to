@@ -98,6 +98,7 @@ function PasswordChangePage() {
           onSubmit={changePasswordForm.handleSubmit(onChangePasswordSubmit)}
         >
           <Input
+            className="mt-1.5 px-3 py-2.5"
             autoComplete="new-password"
             error={changePasswordForm.formState.errors.password?.message}
             label="Password"
@@ -108,6 +109,7 @@ function PasswordChangePage() {
             })}
           />
           <Input
+            className="mt-1.5 px-3 py-2.5"
             autoComplete="new-password"
             error={changePasswordForm.formState.errors.confirm?.message}
             label="Password"
@@ -117,7 +119,7 @@ function PasswordChangePage() {
               required: "Confirm password is required",
             })}
           />
-          <Button className="mt-5 py-3">Change password</Button>
+          <Button className="mt-5 rounded-lg px-4 py-3">Change password</Button>
         </form>
       </div>
     </section>

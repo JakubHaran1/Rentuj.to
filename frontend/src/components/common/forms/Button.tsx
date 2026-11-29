@@ -3,7 +3,7 @@ import { Link, type LinkProps as RouterLinkProps } from "react-router-dom";
 export type ButtonVariant = "primary" | "secondary";
 
 const baseClassName =
-  "inline-flex items-center justify-center rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f80ed] cursor-pointer";
+  "inline-flex items-center justify-center border text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f80ed] cursor-pointer";
 
 const variantClassNames: Record<ButtonVariant, string> = {
   primary:

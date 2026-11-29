@@ -1,3 +1,4 @@
+import math
 from django.db import transaction
 from rest_framework import serializers
 
@@ -7,6 +8,30 @@ from common import save_img
 from .models import Listing, PropertyFilter, PropertyImg, PropertyFilterName
 
 MAX_PROPERTY_IMAGES = 10
+
+
+class MapBoundsSerializer(serializers.Serializer):
+    # latitude - długosc geograficzna -(north(90) -> south(-90))
+    # longitude- szerokosc geograficzna -(west(-180) -> east(180))
+
+    south = serializers.FloatField(min_value=-90, max_value=90)
+    north = serializers.FloatField(min_value=-90, max_value=90)
+    west = serializers.FloatField(min_value=-180, max_value=180)
+    east = serializers.FloatField(min_value=-180, max_value=180)
+
+    def validate(self, attrs):
+        if not all(math.isfinite(value) for value in attrs.values()):
+            raise serializers.ValidationError(
+                "Coordinates must be finite numbers.")
+        if attrs["south"] > attrs["north"]:
+            raise serializers.ValidationError("South must not exceed north.")
+        return attrs
+
+
+class MapListingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Listing
+        fields = ["pk", "title", "city", "price", "latitude", "longitude"]
 
 
 def convert_rental_img(image):

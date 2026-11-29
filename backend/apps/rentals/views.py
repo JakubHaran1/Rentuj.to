@@ -2,7 +2,9 @@ import json
 from rest_framework.response import Response
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.db.models import Q
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from rest_framework.viewsets import ModelViewSet
@@ -12,6 +14,7 @@ from django.db.models import QuerySet
 from .models import Listing, PropertyImg, PropertyFilterName
 from .serializers import (
     ListingSerializer, PropertyImgSerializer, PropertyFilterNameSerializer,
+    MapBoundsSerializer, MapListingSerializer,
 )
 
 
@@ -37,7 +40,24 @@ class ListingViewSet(ModelViewSet):
     search_fields = ['city', 'street']
 
     def get_permissions(self):
-        return [AllowAny()] if self.action in ["list", "retrieve"] else [IsAuthenticated()]
+        return [AllowAny()] if self.action in ["list", "retrieve", "map"] else [IsAuthenticated()]
+
+    @action(detail=False, methods=["get"])
+    def map(self, request):
+        bounds = MapBoundsSerializer(data=request.query_params)
+        bounds.is_valid(raise_exception=True)
+        south, north = bounds.validated_data["south"], bounds.validated_data["north"]
+        west, east = bounds.validated_data["west"], bounds.validated_data["east"]
+        longitudes = (
+            Q(longitude__gte=west, longitude__lte=east)
+            if west <= east
+            else Q(longitude__gte=west) | Q(longitude__lte=east)
+        )
+        listings = Listing.objects.filter(
+            longitudes, is_active=True, latitude__gte=south, latitude__lte=north,
+            longitude__gte=-180, longitude__lte=180,
+        )
+        return Response(MapListingSerializer(listings, many=True).data)
 
     def save_listings_with_img(self, request):
         try:

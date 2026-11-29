@@ -21,8 +21,7 @@ function MainFilters({ expanded }: MainFiltersProps) {
       <div className="main-filter-el flex w-full min-w-0 items-center justify-center overflow-hidden rounded-xl border border-[#c2c9d2] bg-white px-3 py-2 shadow-sm dark:border-slate-700 dark:bg-slate-950">
         <div className="flex w-full items-center gap-3">
           <Input
-            className="mt-0 w-28"
-            labelClassName="mt-0 text-xs"
+            className="mt-0 w-28 px-3 py-2.5"
             label="Maximum price"
             placeholder="e.g. 3000"
             min={0}
@@ -60,8 +59,7 @@ function MainFilters({ expanded }: MainFiltersProps) {
         }`}
       >
         <Input
-          className="mt-0 w-full py-1"
-          labelClassName="mt-0 text-xs"
+          className="mt-0 w-full px-3 py-1"
           label="Levels"
           placeholder="e.g. 1"
           min={0}
@@ -87,8 +85,7 @@ function MainFilters({ expanded }: MainFiltersProps) {
         }`}
       >
         <Input
-          className="mt-0 w-full py-1"
-          labelClassName="mt-0 text-xs"
+          className="mt-0 w-full px-3 py-1"
           label="Rooms"
           placeholder="e.g. 2"
           min={0}
@@ -114,8 +111,7 @@ function MainFilters({ expanded }: MainFiltersProps) {
         }`}
       >
         <Input
-          className="mt-0 w-full py-1"
-          labelClassName="mt-0 text-xs"
+          className="mt-0 w-full px-3 py-1"
           label="Area (m²)"
           placeholder="e.g. 50"
           min={0}

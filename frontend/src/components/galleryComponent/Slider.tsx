@@ -48,7 +48,7 @@ function Slider({ imgs }: SliderProps) {
               src={img.img}
               alt=""
               onClick={toggleOpen(true)}
-              className="block h-full w-full object-cover"
+              className="w-full h-[500px] object-cover object-center"
             />
           </SwiperSlide>
         ))}

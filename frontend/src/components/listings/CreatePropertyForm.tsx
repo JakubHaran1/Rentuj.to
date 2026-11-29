@@ -1,4 +1,4 @@
-import { Controller, useFormContext } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import type { ListingCreateType } from "../../types/propertyTypes";
 import Input from "../common/forms/Input";
 import BuildingType from "./BuildingType";
@@ -15,46 +15,37 @@ function CreatePropertyForm() {
           Property
         </legend>
         <div className="grid gap-x-5 md:grid-cols-2">
-          <Controller
-            name="city"
-            control={formCreate.control}
-            rules={{ required: "City field is required" }}
-            render={({ field, fieldState }) => (
-              <SuggestionField
-                className="relative md:col-span-2"
-                label="City"
-                type="city"
-                value={field.value ?? ""}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-                name={field.name ?? ""}
-                inputRef={field.ref}
-                error={fieldState.error?.message}
-                placeholder="e.g. Warsaw"
-              />
-            )}
+          <SuggestionField
+            registration={formCreate.register("city", {
+              required: "City field is required",
+            })}
+            onSuggestionSelect={(suggestion) =>
+              formCreate.setValue("city", suggestion, {
+                shouldDirty: true,
+              })
+            }
+            className="relative md:col-span-2"
+            label="City"
+            type="city"
+            placeholder="e.g. Warsaw"
           />
-          <Controller
-            name="street"
-            control={formCreate.control}
-            rules={{ required: "Street field is required" }}
-            render={({ field, fieldState }) => (
-              <SuggestionField
-                className="relative "
-                label="Street"
-                type="street"
-                value={field.value ?? ""}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-                name={field.name ?? ""}
-                inputRef={field.ref}
-                error={fieldState.error?.message}
-                placeholder="e.g. ul.Jana Pawla II"
-              />
-            )}
+          <SuggestionField
+            registration={formCreate.register("street", {
+              required: "Street field is required",
+            })}
+            onSuggestionSelect={(suggestion) =>
+              formCreate.setValue("street", suggestion, {
+                shouldDirty: true,
+              })
+            }
+            className="relative md:col-span-2"
+            label="Street"
+            type="street"
+            placeholder="e.g. Warsaw"
           />
 
           <Input
+            className="mt-1.5 px-3 py-2.5"
             label="Home number"
             type="number"
             min={0}
@@ -65,6 +56,7 @@ function CreatePropertyForm() {
             })}
           />
           <Input
+            className="mt-1.5 px-3 py-2.5"
             label="Floor number"
             type="number"
             min={0}
@@ -76,6 +68,7 @@ function CreatePropertyForm() {
           />
 
           <Input
+            className="mt-1.5 px-3 py-2.5"
             label="Number of levels"
             type="number"
             min={0}
@@ -86,6 +79,7 @@ function CreatePropertyForm() {
             })}
           />
           <Input
+            className="mt-1.5 px-3 py-2.5"
             label="Number of rooms"
             type="number"
             min={1}
@@ -96,6 +90,7 @@ function CreatePropertyForm() {
             })}
           />
           <Input
+            className="mt-1.5 px-3 py-2.5"
             label="Square meters"
             type="number"
             min={0}

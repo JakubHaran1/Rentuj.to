@@ -142,6 +142,7 @@ function UpdateUserPage() {
             </div>
             <div className="w-full max-w-md">
               <Input
+                className="mt-1.5 px-3 py-2.5"
                 accept="image/*"
                 error={updateForm.formState.errors.avatar?.message}
                 label="Choose a profile photo"
@@ -164,6 +165,7 @@ function UpdateUserPage() {
           </h2>
           <div className="mt-2 grid gap-x-6 sm:grid-cols-2">
             <Input
+              className="mt-1.5 px-3 py-2.5"
               autoComplete="given-name"
               error={updateForm.formState.errors.name?.message}
               label="First name"
@@ -171,6 +173,7 @@ function UpdateUserPage() {
               {...updateForm.register("name")}
             />
             <Input
+              className="mt-1.5 px-3 py-2.5"
               autoComplete="family-name"
               error={updateForm.formState.errors.second_name?.message}
               label="Last name"
@@ -178,6 +181,7 @@ function UpdateUserPage() {
               {...updateForm.register("second_name")}
             />
             <Input
+              className="mt-1.5 px-3 py-2.5"
               autoComplete="email"
               error={updateForm.formState.errors.email?.message}
               label="Email address"
@@ -186,6 +190,7 @@ function UpdateUserPage() {
               {...updateForm.register("email")}
             />
             <Input
+              className="mt-1.5 px-3 py-2.5"
               autoComplete="new-password"
               error={updateForm.formState.errors.password?.message}
               label="Password"
@@ -194,6 +199,7 @@ function UpdateUserPage() {
             />
 
             <Input
+              className="mt-1.5 px-3 py-2.5"
               autoComplete="new-password"
               error={updateForm.formState.errors.confirm_password?.message}
               label="Confirm Password"
@@ -204,10 +210,10 @@ function UpdateUserPage() {
         </section>
 
         <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[#c2c9d2] pt-6 sm:flex-row sm:justify-end dark:border-slate-700">
-          <Button className="w-full sm:w-auto" to="/" variant="secondary">
+          <Button className="w-full rounded-lg px-4 py-2.5 sm:w-auto" to="/" variant="secondary">
             Cancel
           </Button>
-          <Button className="w-full sm:w-auto" type="submit">
+          <Button className="w-full rounded-lg px-4 py-2.5 sm:w-auto" type="submit">
             Save changes
           </Button>
         </div>

@@ -117,27 +117,28 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
             </p>
 
             <Input
+              className="mt-5 px-3 py-2.5"
               autoComplete="name"
               error={errors.name?.message}
               label="Name"
               placeholder="Your name"
               type="text"
-              labelClassName="mt-5"
               {...register("name", { required: "Name is required" })}
             />
 
             <Input
+              className="mt-5 px-3 py-2.5"
               autoComplete="secondname"
               error={errors.second_name?.message}
               label="Middle name"
               placeholder="Your Middle name"
               type="text"
-              labelClassName="mt-5"
               {...register("second_name", {
                 required: "Middle name is required",
               })}
             />
             <Input
+              className="mt-1.5 px-3 py-2.5"
               autoComplete="email"
               error={errors.email?.message}
               label="Email"
@@ -163,16 +164,17 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
             </label>
 
             <Input
+              className="mt-5 px-3 py-2.5"
               accept="image/*"
               error={errors.avatar?.message}
               label="Profile image (optional)"
               type="file"
-              labelClassName="mt-5"
               {...register("avatar", {
                 required: "Avatar is required",
               })}
             />
             <Input
+              className="mt-1.5 px-3 py-2.5"
               autoComplete="new-password"
               error={errors.password?.message}
               label="Password"
@@ -183,6 +185,7 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
               })}
             />
             <Input
+              className="mt-1.5 px-3 py-2.5"
               autoComplete="new-password"
               error={errors.confirm_password?.message}
               label="Confirm Password"
@@ -193,6 +196,7 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
               })}
             />
             <Input
+              className="mt-1.5 px-3 py-2.5"
               autoComplete="birth"
               error={errors.birth_date?.message}
               label="Birth date"
@@ -201,7 +205,7 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
                 required: "Birth date is required",
               })}
             />
-            <Button className="mt-5 w-full py-3" type="submit">
+            <Button className="mt-5 w-full rounded-lg px-4 py-3" type="submit">
               {!isSubmitting ? "Create account" : "Signing up..."}
             </Button>
           </>

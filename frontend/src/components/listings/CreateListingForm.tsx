@@ -97,6 +97,7 @@ function CreateListingForm({
         <div className="grid gap-x-5 md:grid-cols-2">
           <div className="col-span-2">
             <Input
+              className="mt-1.5 px-3 py-2.5"
               label="Listing title"
               type="string"
               min={0}
@@ -107,8 +108,7 @@ function CreateListingForm({
           <div className="mt-5 w-full rounded-xl border border-[#c2c9d2] bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-950 md:col-span-2">
             <div className="flex items-end gap-3">
               <Input
-                className="mt-0 py-1"
-                labelClassName="mt-0 w-36 shrink-0 text-xs"
+                className="mt-0 px-3 py-1"
                 label="Price"
                 type="number"
                 min={0}
@@ -133,8 +133,7 @@ function CreateListingForm({
                 PLN
               </span>
               <Input
-                className="mt-0 py-1"
-                labelClassName="mb-0 min-w-0 flex-1 text-xs"
+                className="mt-0 px-3 py-1"
                 label="Price slider"
                 type="range"
                 min={0}
@@ -151,6 +150,7 @@ function CreateListingForm({
             </div>
           </div>
           <Input
+            className="mt-1.5 px-3 py-2.5"
             label="Active from"
             type="date"
             error={formCreate.formState.errors.date_active?.message}
@@ -195,9 +195,9 @@ function CreateListingForm({
       />
       <ErrorMessage txt={formCreate.formState.errors.root?.server?.message} />
       {mode === "create" ? (
-        <Button type="submit">Create listing</Button>
+        <Button className="rounded-lg px-4 py-2.5" type="submit">Create listing</Button>
       ) : (
-        <Button type="submit">Update listing</Button>
+        <Button className="rounded-lg px-4 py-2.5" type="submit">Update listing</Button>
       )}
     </form>
   );

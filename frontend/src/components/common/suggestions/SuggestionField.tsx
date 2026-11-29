@@ -2,32 +2,29 @@ import Input from "../forms/Input";
 import ErrorMessage from "../forms/ErrorMessage";
 import Suggestions from "./Suggestions";
 import useSuggestions from "../../../hooks/useSuggestions";
+import type { UseFormRegisterReturn } from "react-hook-form";
 
 type SuggestionFieldProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onChange" | "onBlur"
 > & {
   label: string;
-  name: string;
   type: "city" | "street" | "";
-  value: string;
-  onChange: (value: string) => void;
-  onBlur: () => void;
   error?: string;
-  inputRef: React.Ref<HTMLInputElement>;
   placeholder: string;
+  registration: UseFormRegisterReturn;
+  onSuggestionSelect: (suggestion: string) => void;
+  inputClassName?: string;
 };
 
 function SuggestionField({
   label,
   type,
-  name,
-  value,
-  onChange,
-  onBlur,
+  registration,
   error,
-  inputRef,
+  onSuggestionSelect,
   placeholder,
+  inputClassName = "",
   ...rest
 }: SuggestionFieldProps) {
   const {
@@ -41,15 +38,13 @@ function SuggestionField({
   return (
     <div {...rest} ref={fieldRef}>
       <Input
+        {...registration}
+        className={`mt-1.5 h-10 rounded-lg px-3 ${inputClassName}`}
         label={label}
-        name={name}
-        value={value}
-        ref={inputRef}
-        onBlur={onBlur}
         error={error}
         placeholder={placeholder}
         onChange={(e) => {
-          onChange(e.target.value);
+          registration.onChange(e);
           search(e.target.value);
         }}
       />
@@ -63,7 +58,7 @@ function SuggestionField({
           <Suggestions
             suggestions={suggestions}
             onSuggestionClick={(suggestion) => {
-              onChange(suggestion);
+              onSuggestionSelect(suggestion);
               close();
             }}
           />

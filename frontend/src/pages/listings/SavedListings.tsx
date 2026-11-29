@@ -3,6 +3,8 @@ import Button from "../../components/common/forms/Button";
 import ListingBoxes from "../../components/listings/ListingBoxes";
 
 import type { ListingDefaultType } from "../../types/propertyTypes";
+import { RentalService } from "../../services/RentalService";
+import { SAVED_LISTINGS_KEY } from "../../services/RentalService";
 
 type listingSavedProps = {
   listingKey: string;
@@ -12,9 +14,12 @@ function SavedListings({ listingKey }: listingSavedProps) {
   const [listingsObj, setListingsObj] = useState<ListingDefaultType[]>([]);
   useEffect(() => {
     function getSavedListings() {
-      const rawData = localStorage.getItem(listingKey);
-      if (!rawData) return;
-      setListingsObj(JSON.parse(rawData));
+      const data =
+        RentalService.getFromLocalStorage<ListingDefaultType[]>(
+          SAVED_LISTINGS_KEY,
+        );
+      if (!data) return;
+      setListingsObj(data);
     }
     getSavedListings();
   }, [listingKey]);
@@ -41,7 +46,7 @@ function SavedListings({ listingKey }: listingSavedProps) {
                 type="button"
                 to={"/listings"}
                 variant="secondary"
-                className="mb-2"
+                className="mb-2 rounded-lg px-4 py-2.5"
               >
                 Add listing to saved
               </Button>

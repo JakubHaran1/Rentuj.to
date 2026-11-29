@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
-  FAVOURITE_IDS_KEY,
-  FAVOURITE_LISTINGS_KEY,
+  SAVED_IDS_KEY,
+  SAVED_LISTINGS_KEY,
   MAX_SAVED_LISTINGS,
   MAX_VIEWED_LISTINGS,
   VIEWED_IDS_KEY,
@@ -13,12 +13,13 @@ import {
 import { AxiosError } from "axios";
 import { handleDrfGetError } from "../../services/helpers";
 import ErrorMessage from "../../components/common/forms/ErrorMessage";
-import Map from "../../components/common/Map";
 
 import type { ListingDefaultType } from "../../types/propertyTypes";
 import Button from "../../components/common/forms/Button";
 import { useUserContext } from "../../components/context/UserContext";
 import Slider from "../../components/galleryComponent/Slider";
+import ListingMap from "../../components/listings/ListingMap";
+import FakeMap from "../../components/common/FakeMap";
 
 function RentalsDetailPage() {
   const { pk } = useParams();
@@ -42,7 +43,7 @@ function RentalsDetailPage() {
         setRentalError("");
         setRentalOffert(resp);
         const savedIds =
-          RentalService.getFromLocalStorage<number[]>(FAVOURITE_IDS_KEY) ?? [];
+          RentalService.getFromLocalStorage<number[]>(SAVED_IDS_KEY) ?? [];
         setIsSaved(savedIds.includes(Number(pk)));
       } catch (error: unknown) {
         if (!isCurrent) return;
@@ -89,12 +90,12 @@ function RentalsDetailPage() {
     event.preventDefault();
     RentalService.saveListingLocalStorage(
       rentalOffert,
-      FAVOURITE_LISTINGS_KEY,
-      FAVOURITE_IDS_KEY,
+      SAVED_LISTINGS_KEY,
+      SAVED_IDS_KEY,
       MAX_SAVED_LISTINGS,
     );
     const savedIds =
-      RentalService.getFromLocalStorage<number[]>(FAVOURITE_IDS_KEY) ?? [];
+      RentalService.getFromLocalStorage<number[]>(SAVED_IDS_KEY) ?? [];
     setIsSaved(savedIds.includes(rentalOffert.pk));
   };
 
@@ -203,7 +204,11 @@ function RentalsDetailPage() {
                   {details ? `${details.price} PLN` : "—"}
                 </p>
               </div>
-              <Button type="button" variant="primary">
+              <Button
+                className="rounded-lg px-4 py-2.5"
+                type="button"
+                variant="primary"
+              >
                 Send a message to owner
               </Button>
             </div>
@@ -215,7 +220,11 @@ function RentalsDetailPage() {
         rounded-2xl border border-[#c2c9d2] bg-white
         dark:bg-slate-900 dark:border-slate-800"
       >
-        <Map />
+        {rentalOffert?.latitude && rentalOffert.longitude ? (
+          <ListingMap listing={rentalOffert} />
+        ) : (
+          <FakeMap overlayText="We can not find coords for this rental" />
+        )}
       </div>
     </section>
   );

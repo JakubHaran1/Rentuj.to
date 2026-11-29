@@ -52,7 +52,7 @@ function MyListingPage() {
             <p className="mt-2 text-sm text-[#6b7280] dark:text-slate-300">
               Your listings will be here.
             </p>
-            <Button className="my-3" to={"/listing-create"}>
+            <Button className="my-3 rounded-lg px-4 py-2.5" to={"/listing-create"}>
               Create a listing
             </Button>
           </div>

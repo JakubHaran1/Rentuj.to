@@ -1,6 +1,6 @@
 import "./App.css";
 import { useEffect, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 
 import ShortcutBoxes from "./components/common/ShortcutBoxes";
 import RequireAuth from "./components/common/RequireAuth";
@@ -13,18 +13,19 @@ import CreateListing from "./pages/listings/CreateListingPage";
 import EditRentalPage from "./pages/listings/EditListingPage";
 import RentalsDetailPage from "./pages/listings/ListingDetailPage";
 import ListingsPage from "./pages/listings/ListingsPage";
+import MapPage from "./pages/listings/MapPage";
 import MyListingPage from "./pages/listings/MyListingsPage";
 import SavedListings from "./pages/listings/SavedListings";
 import PasswordChangePage from "./pages/static_pages/PasswordChangePage";
 import ThanksPage from "./pages/static_pages/ThanksPage";
 
 import {
-  FAVOURITE_LISTINGS_KEY,
-  MAX_SAVED_LISTINGS,
+  SAVED_LISTINGS_KEY,
   VIEWED_LISTINGS_KEY,
 } from "./services/RentalService";
 
 function App() {
+  const { pathname } = useLocation();
   const [isDarkMode, setIsDarkMode] = useState(
     () => window.localStorage.getItem("theme") === "dark",
   );
@@ -34,6 +35,11 @@ function App() {
     document.documentElement.style.colorScheme = isDarkMode ? "dark" : "light";
     window.localStorage.setItem("theme", isDarkMode ? "dark" : "light");
   }, [isDarkMode]);
+
+  if (pathname === "/map") {
+    return <MapPage />;
+  }
+
   return (
     <div className="min-h-screen bg-[#dfe3e9] text-[#1f2937] dark:bg-slate-950 dark:text-slate-100">
       <Header isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
@@ -58,12 +64,7 @@ function App() {
             <Route path="/rental-edit/:pk" element={<EditRentalPage />} />
             <Route
               path="/saved"
-              element={
-                <SavedListings
-                  maxListingNumber={MAX_SAVED_LISTINGS}
-                  listingKey={FAVOURITE_LISTINGS_KEY}
-                />
-              }
+              element={<SavedListings listingKey={SAVED_LISTINGS_KEY} />}
             />
           </Route>
           <Route path="/listings" element={<ListingsPage />} />

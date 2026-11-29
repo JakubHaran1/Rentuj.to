@@ -122,6 +122,7 @@ function SignInForm({
             </p>
           )}
           <Input
+            className="mt-1.5 px-3 py-2.5"
             autoComplete="email"
             error={loginForm.formState.errors.email?.message}
             label="Email"
@@ -136,6 +137,7 @@ function SignInForm({
             })}
           />
           <Input
+            className="mt-1.5 px-3 py-2.5"
             autoComplete="current-password"
             error={loginForm.formState.errors.password?.message}
             label="Password"
@@ -147,7 +149,7 @@ function SignInForm({
             })}
           />
           <Button
-            className="mt-5 w-full py-3"
+            className="mt-5 w-full rounded-lg px-4 py-3"
             disabled={loginForm.formState.isSubmitting}
             type="submit"
           >
@@ -202,6 +204,7 @@ function SignInForm({
             />
           )}
           <Input
+            className="mt-1.5 px-3 py-2.5"
             autoComplete="email"
             error={remindForm.formState.errors.email?.message}
             label="Email"
@@ -216,7 +219,7 @@ function SignInForm({
             })}
           />
           <Button
-            className="mt-5 w-full py-3"
+            className="mt-5 w-full rounded-lg px-4 py-3"
             disabled={remindForm.formState.isSubmitting}
             type="submit"
           >

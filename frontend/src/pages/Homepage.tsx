@@ -1,5 +1,5 @@
 import Search from "../components/common/Search";
-import Map from "../components/common/Map";
+import Map from "../components/common/FakeMap";
 import Button from "../components/common/forms/Button";
 // import { useEffect, useState } from "react";
 // import { PropertiesService } from "../services/propertiesService";
@@ -50,12 +50,13 @@ function HomePage() {
             Explore available rentals on the map. Use your device location or
             choose an area to start browsing.
           </p>
-          <Button className="mt-5" variant="secondary">
-            Find rentals near me
+          <Button
+            className="mt-5 rounded-lg px-4 py-2.5"
+            variant="secondary"
+            to="/map"
+          >
+            Explore rentals on the map
           </Button>
-          <p className="mt-3 text-xs text-[#6b7280] dark:text-slate-400">
-            Your location is only used with your permission.
-          </p>
         </div>
         <Map />
       </section>

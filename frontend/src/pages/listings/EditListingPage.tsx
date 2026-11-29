@@ -87,7 +87,7 @@ function EditRentalPage() {
               Update the property details shown in your listing.
             </p>
           </div>
-          <Button to="/my-listings" variant="secondary">
+          <Button className="rounded-lg px-4 py-2.5" to="/my-listings" variant="secondary">
             Back to my listings
           </Button>
         </div>

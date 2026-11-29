@@ -47,6 +47,7 @@ function ConfirmDeletePopUp({
             </p>
             <div className="mt-6 flex justify-end gap-3">
               <Button
+                className="rounded-lg px-4 py-2.5"
                 type="button"
                 variant="secondary"
                 onClick={() => setListingToDelete(null)}
