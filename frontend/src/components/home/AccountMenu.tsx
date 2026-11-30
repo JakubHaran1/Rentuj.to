@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction } from "react";
 import { Link } from "react-router-dom";
 import { AuthService } from "../../services/authService";
 import { useUserContext } from "../context/UserContext";
@@ -28,7 +28,8 @@ function AccountMenu({ openMenu, setOpenMenu }: AccountMenuProps) {
         {user ? (
           <>
             <span className="flex size-9 items-center justify-center rounded-full bg-[#d8dee7] text-sm font-semibold text-[#16324f] dark:bg-slate-700 dark:text-white">
-              JK
+              {user.name[0].toUpperCase()}
+              {user.second_name[0].toUpperCase()}
             </span>
             <span className="hidden max-w-28 text-left sm:block">
               <span className="block text-sm font-semibold text-[#1f2937] dark:text-white">
@@ -45,7 +46,7 @@ function AccountMenu({ openMenu, setOpenMenu }: AccountMenuProps) {
         ) : null}
       </summary>
 
-      <div className="account-menu__panel absolute right-0 z-20 mt-2 w-72 overflow-hidden rounded-xl border border-[#c2c9d2] bg-[#e9edf2] p-2 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+      <div className="account-menu__panel absolute right-0 z-20 mt-2 max-h-[calc(100dvh-6rem)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-[#c2c9d2] bg-[#e9edf2] p-2 shadow-lg dark:border-slate-700 dark:bg-slate-900">
         <div className="mb-2 rounded-lg bg-[#dfe4eb] p-3 dark:bg-slate-800">
           <p className="text-sm font-semibold text-[#16324f] dark:text-white">
             Your account

@@ -186,7 +186,7 @@ export const RentalService = {
     const newListings =
       mode === "toggle" && remainingListings.length !== listings.length
         ? remainingListings
-        : [...remainingListings, data].slice(-maxel);
+        : [data, ...remainingListings].slice(-maxel);
 
     localStorage.setItem(listingObjKey, JSON.stringify(newListings));
     localStorage.setItem(

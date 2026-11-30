@@ -24,7 +24,7 @@ function CreatePropertyForm() {
                 shouldDirty: true,
               })
             }
-            className="relative md:col-span-2"
+            className="relative md:col-span-2 mt-3"
             label="City"
             type="city"
             placeholder="e.g. Warsaw"
@@ -38,14 +38,14 @@ function CreatePropertyForm() {
                 shouldDirty: true,
               })
             }
-            className="relative md:col-span-2"
+            className="relative md:col-span-2 mt-3"
             label="Street"
             type="street"
             placeholder="e.g. Warsaw"
           />
 
           <Input
-            className="mt-1.5 px-3 py-2.5"
+            className="mt-1.5 px-3 py-2.5 mt-3"
             label="Home number"
             type="number"
             min={0}
@@ -56,7 +56,7 @@ function CreatePropertyForm() {
             })}
           />
           <Input
-            className="mt-1.5 px-3 py-2.5"
+            className="mt-1.5 px-3 py-2.5 mt-3"
             label="Floor number"
             type="number"
             min={0}
@@ -68,7 +68,7 @@ function CreatePropertyForm() {
           />
 
           <Input
-            className="mt-1.5 px-3 py-2.5"
+            className="mt-1.5 px-3 py-2.5 mt-3"
             label="Number of levels"
             type="number"
             min={0}
@@ -79,7 +79,7 @@ function CreatePropertyForm() {
             })}
           />
           <Input
-            className="mt-1.5 px-3 py-2.5"
+            className="mt-1.5 px-3 py-2.5 mt-3"
             label="Number of rooms"
             type="number"
             min={1}
@@ -90,7 +90,7 @@ function CreatePropertyForm() {
             })}
           />
           <Input
-            className="mt-1.5 px-3 py-2.5"
+            className="mt-1.5 px-3 py-2.5 mt-3"
             label="Square meters"
             type="number"
             min={0}

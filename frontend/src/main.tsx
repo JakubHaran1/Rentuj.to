@@ -15,6 +15,7 @@ import { BrowserRouter } from "react-router-dom";
 
 import { ThemeProvider } from "./components/context/ThemeContextProvider";
 import { UserContextProvider } from "./components/context/UserContextProvider.tsx";
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>

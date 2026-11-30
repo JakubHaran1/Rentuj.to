@@ -1,13 +1,16 @@
 import { useEffect, useRef } from "react";
 import {
+  Icon,
   LayerGroup,
   LeafletMap,
   Marker,
   TileLayer,
   ZoomControl,
 } from "leaflet";
+import markerUrl from "../../assets/marker.svg";
 import "leaflet/dist/leaflet.css";
 import type { ListingDefaultType } from "../../types/propertyTypes";
+import { createListingMapPopup } from "./listingMapPopup";
 
 type MapProps = {
   listing: ListingDefaultType;
@@ -26,7 +29,7 @@ function MapPage({ listing }: MapProps) {
       zoomControl: false,
       minZoom: 3,
       maxBoundsViscosity: 1,
-    }).setView([listing.latitude, listing.longitude], 6);
+    }).setView([listing.latitude, listing.longitude], 18);
     new ZoomControl({ position: "bottomright" }).addTo(map);
     new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -36,14 +39,16 @@ function MapPage({ listing }: MapProps) {
     }).addTo(map);
 
     const markers = new LayerGroup().addTo(map);
-    const popup = document.createElement("div");
-    const title = document.createElement("strong");
-    title.textContent = listing.title || listing.city;
-    const details = document.createElement("p");
-    details.textContent = `${listing.city} · ${listing.price} PLN`;
-    popup.append(title, details);
-    new Marker([listing.latitude, listing.longitude])
-      .bindPopup(popup)
+    const popup = createListingMapPopup(listing);
+
+    const customIcon = new Icon({
+      iconUrl: markerUrl,
+      iconSize: [42, 42],
+      iconAnchor: [16, 32],
+      popupAnchor: [0, -32],
+    });
+    new Marker([listing.latitude, listing.longitude], { icon: customIcon })
+      .bindPopup(popup, { className: "listing-map-popup" })
       .addTo(markers);
 
     map.invalidateSize();

@@ -1,5 +1,10 @@
 import { publicApi } from "../api/public";
 import { privateApi } from "../api/private";
+import {
+  LISTINGS_STORAGE_CHANGED,
+  SAVED_IDS_KEY,
+  SAVED_LISTINGS_KEY,
+} from "./RentalService";
 import type {
   LoginCredentialsType,
   RegisterUserType,
@@ -32,6 +37,11 @@ export const AuthService = {
   logout() {
     localStorage.removeItem("access");
     localStorage.removeItem("refresh");
+    localStorage.removeItem(SAVED_IDS_KEY);
+    localStorage.removeItem(SAVED_LISTINGS_KEY);
+    window.dispatchEvent(
+      new CustomEvent(LISTINGS_STORAGE_CHANGED, { detail: SAVED_LISTINGS_KEY }),
+    );
     window.dispatchEvent(new Event("auth:logout"));
   },
   async register(

@@ -111,6 +111,25 @@ class ListingViewTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual([item["pk"] for item in response.json()], [self.listing.pk])
 
+    def test_map_includes_description_and_filters(self):
+        self.listing.latitude, self.listing.longitude = 52.0, 21.0
+        self.listing.save()
+        filter_name = PropertyFilterName.objects.create(name="Balcony")
+        PropertyFilter.objects.create(
+            listing=self.listing, rental_filter=filter_name, value=1,
+        )
+
+        response = self.client.get(reverse("listing-map"), {
+            "south": 51, "north": 53, "west": 20, "east": 22,
+        })
+
+        self.assertEqual(response.status_code, 200)
+        listing = response.json()[0]
+        self.assertEqual(listing["description"], self.listing.description)
+        self.assertEqual(listing["filters"], [
+            {"pk": filter_name.pk, "name": "Balcony", "value": 1},
+        ])
+
     def test_map_handles_bounds_crossing_antimeridian(self):
         self.listing.latitude, self.listing.longitude = 0, 179
         self.listing.save()
@@ -137,6 +156,7 @@ class ListingViewTest(TestCase):
 
     def test_create_listing_by_user_from_request(self):
         self.client.force_login(self.user)
+        description = "x" * 500
         data = {
             "listing": json.dumps({
                 "title": "Mieszkanie w centrum",
@@ -145,6 +165,7 @@ class ListingViewTest(TestCase):
                 "square_meters": 48.5,
                 "building_type": "APARTMENT_BUILDING",
                 "price": 3200,
+                "description": description,
             }),
             "images": json.dumps([]),
         }
@@ -157,6 +178,7 @@ class ListingViewTest(TestCase):
         self.assertEqual(response.status_code, 201)
         created_listing = Listing.objects.get(pk=response.json()["pk"])
         self.assertEqual(created_listing.owner.pk, self.user.pk)
+        self.assertEqual(created_listing.description, description)
 
     def test_invalid_create_listing_by_user_from_request(self):
         self.client.force_login(self.user)

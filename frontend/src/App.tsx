@@ -1,6 +1,7 @@
 import "./App.css";
 import { useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import { useReturnPage } from "./hooks/useReturnPage.tsx";
 
 import ShortcutBoxes from "./components/common/ShortcutBoxes";
 import RequireAuth from "./components/common/RequireAuth";
@@ -27,10 +28,11 @@ import {
 function App() {
   const { pathname } = useLocation();
   const [isDarkMode, setIsDarkMode] = useState(
-    () => window.localStorage.getItem("theme") === "dark",
+    () => window.localStorage.getItem("theme") !== "dark",
   );
-
+  useReturnPage();
   useEffect(() => {
+    console.log(isDarkMode);
     document.documentElement.classList.toggle("dark", isDarkMode);
     document.documentElement.style.colorScheme = isDarkMode ? "dark" : "light";
     window.localStorage.setItem("theme", isDarkMode ? "dark" : "light");

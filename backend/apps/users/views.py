@@ -81,7 +81,7 @@ def activate_account(request: Request, uidb64: str, token: str) -> Response:
     except (ValidationError, TypeError, ValueError, User.DoesNotExist):
         return Response({"detail": "Link isn't correct."}, status=400)
 
-    if not default_token_generator.check_token(user, token):
+    if not activation_token_generator.check_token(user, token):
         return Response({"detail": "Link is incorrect or it has been expired"}, status=400)
 
     if not user.new_email:
@@ -103,6 +103,8 @@ def activate_account(request: Request, uidb64: str, token: str) -> Response:
         )
 
     return Response({"detail": "There is no pending email change."}, status=400)
+
+# def handle_change_email
 
 
 @api_view(["POST"])

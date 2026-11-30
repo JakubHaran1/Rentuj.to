@@ -118,74 +118,58 @@ function RentalsDetailPage() {
       ) : !rentalOffert ? (
         <p className="text-sm text-[#6b7280] dark:text-slate-400">Loading...</p>
       ) : (
-        <div
-          className="relative flex flex-col md:flex-row overflow-hidden
-        rounded-2xl border border-[#c2c9d2] bg-white
-        dark:bg-slate-900 dark:border-slate-800"
-        >
-          <div className="w-full md:w-[42%] shrink-0">
-            {rentalOffert.apartment_photos.length ? (
-              <Slider imgs={rentalOffert.apartment_photos} />
-            ) : (
-              <div
-                className="flex h-64 md:h-full min-h-[320px] w-full
-              items-center justify-center bg-slate-200 text-sm
-              text-[#6b7280] dark:bg-slate-800 dark:text-slate-400"
-              >
-                No image available
-              </div>
-            )}
-          </div>
-          {/* Property information */}
-          <div className="flex flex-1 flex-col justify-start p-3 md:p-6">
-            <button
-              className="cursor-pointer p-0 self-end"
-              onClick={(event) => handleSaveBtn(event, rentalOffert)}
-            >
-              {isSaved ? (
-                <i className="fa-solid fa-heart  text-[#16324f]  dark:text-white"></i>
+        <div className="overflow-hidden rounded-2xl border border-[#c2c9d2] bg-white dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-col md:min-h-[320px] md:flex-row">
+            <div className="h-64 w-full shrink-0 md:h-auto md:w-[42%] md:self-stretch">
+              {rentalOffert.apartment_photos.length ? (
+                <Slider imgs={rentalOffert.apartment_photos} />
               ) : (
-                <i className="fa-regular fa-heart  text-[#16324f]  dark:text-white"></i>
+                <div className="flex h-64 w-full items-center justify-center bg-slate-200 text-sm text-[#6b7280] dark:bg-slate-800 dark:text-slate-400 md:h-full">
+                  No image available
+                </div>
               )}
-            </button>
-            <div className="flex items-center justify-between gap-3">
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col p-3 md:p-6">
+              {user && (
+                <button
+                  className="cursor-pointer self-end p-0"
+                  onClick={(event) => handleSaveBtn(event, rentalOffert)}
+                >
+                  {isSaved ? (
+                    <i className="fa-solid fa-heart text-[#16324f] dark:text-white"></i>
+                  ) : (
+                    <i className="fa-regular fa-heart text-[#16324f] dark:text-white"></i>
+                  )}
+                </button>
+              )}
+
               <span className="text-sm text-gray-500">
                 {rentalOffert.street} {rentalOffert.home_number},{" "}
                 {rentalOffert.city}
               </span>
+
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#16324f] dark:text-white md:text-3xl">
+                {rentalOffert.title}
+              </h2>
+              {details?.description && (
+                <p className="mt-5 border-t border-gray-200 pt-5 text-sm leading-5 text-[#6b7280] dark:border-slate-700 dark:text-slate-300">
+                  {details.description}
+                </p>
+              )}
             </div>
+          </div>
 
-            <h2
-              className="mt-4 text-2xl md:text-3xl font-semibold
-            tracking-tight text-[#16324f] dark:text-white"
-            >
-              {rentalOffert.title}
-            </h2>
-
-            <p
-              className="mt-3 text-sm leading-7 text-[#6b7280]
-            dark:text-slate-300"
-            >
-              {details?.description}
-            </p>
-
-            {/* Filters */}
-            <div className="mt-6">
-              <h3
-                className="mb-3 text-sm font-semibold
-              text-[#16324f] dark:text-white"
-              >
+          <div className="border-t border-gray-200 p-3 dark:border-slate-700 md:p-6">
+            <div>
+              <h3 className="mb-3 text-sm font-semibold text-[#16324f] dark:text-white">
                 Property features
               </h3>
 
               <div className="flex flex-wrap gap-2">
-                {details?.filters.map((filter) => (
+                {rentalOffert.filters.map((filter) => (
                   <span
                     key={filter.pk}
-                    className="rounded-full border border-[#c2c9d2]
-                    bg-[#e9edf2] px-3 py-2 text-xs font-medium
-                    text-[#16324f] dark:bg-slate-800
-                    dark:text-slate-200 dark:border-slate-700"
+                    className="rounded-full border border-[#c2c9d2] bg-[#e9edf2] px-3 py-2 text-xs font-medium text-[#16324f] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                   >
                     {filter.name}
                   </span>
@@ -193,19 +177,15 @@ function RentalsDetailPage() {
               </div>
             </div>
 
-            {/* Price */}
-            <div
-              className="mt-7 flex items-center justify-between
-            border-t border-gray-200 pt-5 dark:border-slate-700"
-            >
+            <div className="mt-5 flex flex-col items-start justify-between border-t border-gray-200 pt-5 dark:border-slate-700 min-[385px]:flex-row min-[385px]:items-center">
               <div>
                 <p className="text-xs text-gray-500">Monthly rent</p>
                 <p className="text-2xl font-semibold text-[#2e8b57]">
-                  {details ? `${details.price} PLN` : "—"}
+                  {rentalOffert.price} PLN
                 </p>
               </div>
               <Button
-                className="rounded-lg px-4 py-2.5"
+                className="mt-5 rounded-lg px-4 py-2.5 min-[385px]:mt-0"
                 type="button"
                 variant="primary"
               >

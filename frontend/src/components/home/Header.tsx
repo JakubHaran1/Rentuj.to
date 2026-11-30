@@ -1,83 +1,141 @@
 import type React from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Button from "../common/forms/Button";
 import { useUserContext } from "../context/UserContext";
 import AccountMenu from "./AccountMenu";
 import SignInForm from "./SignInForm";
 import SignUpForm from "./SignUpForm";
+import useOnClickOutside from "../../hooks/useOnClickOutside";
 
 type HeaderProps = {
   isDarkMode: boolean;
   setIsDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
 };
+
+const navigationItems = [
+  { label: "My listings", to: "/my-listings" },
+  { label: "Saved", to: "/saved" },
+  { label: "Messages", to: "#messages" },
+  { label: "Reviews", to: "#reviews" },
+  { label: "Disputes", to: "#disputes" },
+  { label: "Agreements", to: "#agreements" },
+] as const;
+
 function Header({ isDarkMode, setIsDarkMode }: HeaderProps) {
   const { user } = useUserContext();
-  const [openMenu, setOpenMenu] = useState<
-    "signin" | "signup" | "account" | null
-  >(null);
+
   const [loginPrompt, setLoginPrompt] = useState<"listing" | "property" | null>(
     null,
   );
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  const { subMenu, openMenu, setOpenMenu } = useOnClickOutside();
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        event.target instanceof Node &&
+        !mobileMenuRef.current?.contains(event.target)
+      ) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, [isMobileMenuOpen]);
 
   return (
     <header className="border-b border-[#c2c9d2] bg-[#e9edf2] dark:border-slate-800 dark:bg-slate-900">
-      <div className="mx-auto flex w-[min(90%,1440px)] flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
-        <Link
-          className="shrink-0 text-xl font-bold tracking-tight text-[#16324f] dark:text-white"
-          to="/"
-          aria-label="Rentuj.to.pl home"
-        >
-          rentuj<span className="text-[#2f80ed]">.to</span>
-        </Link>
+      <div
+        className="mx-auto block min-[430px]:flex w-[min(90%,1440px)] flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4 md:gap-x-8 ml-auto"
+        ref={subMenu}
+      >
+        <div>
+          <Link
+            className="shrink-0 text-xl font-bold tracking-tight text-[#16324f] dark:text-white"
+            to="/"
+            aria-label="Rentuj.to.pl home"
+          >
+            Rentuj<span className="text-[#2f80ed]">.to</span>
+          </Link>
+          {!user && (
+            <Link
+              className="whitespace-nowrap text-[#16324f] hover:text-[#2f80ed] dark:text-white ms-5 text-sm"
+              key="all-listigs"
+              to="/listings"
+            >
+              Show all listings
+            </Link>
+          )}
+        </div>
 
         <nav
-          className="order-3 flex w-full items-center gap-6 overflow-x-auto pb-1 text-sm font-medium text-[#6b7280] md:order-none md:w-auto md:pb-0"
+          className="hidden order-3 w-full items-center gap-6 overflow-x-auto pb-1 text-sm font-medium text-[#6b7280] md:order-none md:flex md:w-auto md:pb-0"
           aria-label="Main navigation"
         >
-          <Link
-            className="whitespace-nowrap hover:text-[#2f80ed] dark:text-white"
-            to="/my-listings"
-          >
-            My listings
-          </Link>
-
-          <Link
-            className="whitespace-nowrap text-[#16324f] dark:text-white"
-            to="/saved"
-          >
-            Saved
-          </Link>
-
-          <Link
-            className="whitespace-nowrap text-[#16324f] dark:text-white"
-            to="#messages"
-          >
-            Messages
-          </Link>
-
-          <Link
-            className="whitespace-nowrap text-[#16324f] dark:text-white"
-            to="#reviews"
-          >
-            Reviews
-          </Link>
-
-          <Link
-            className="whitespace-nowrap text-[#16324f] dark:text-white"
-            to="#disputes"
-          >
-            Disputes
-          </Link>
-          <Link
-            className="whitespace-nowrap text-[#16324f] dark:text-white"
-            to="#agreements"
-          >
-            Agreements
-          </Link>
+          {user &&
+            navigationItems.map(({ label, to }) => (
+              <Link
+                className="whitespace-nowrap text-[#16324f] hover:text-[#2f80ed] dark:text-white"
+                key={to}
+                to={to}
+              >
+                {label}
+              </Link>
+            ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex max-w-full  flex-wrap items-center justify-end gap-2 sm:gap-3 md:flex-nowrap">
+          {user && (
+            <div className="relative md:hidden" ref={mobileMenuRef}>
+              <button
+                aria-expanded={isMobileMenuOpen}
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                className="rounded-lg border border-[#c2c9d2] p-2.5 text-[#16324f] transition hover:bg-[#dfe3e9] dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800"
+                onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  className="size-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  {isMobileMenuOpen ? (
+                    <path d="m6 6 12 12M18 6 6 18" />
+                  ) : (
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                  )}
+                </svg>
+              </button>
+              {isMobileMenuOpen && (
+                <nav
+                  aria-label="Main navigation"
+                  className="absolute  top-full z-30 mt-2 flex w-56 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] flex-col gap-1 overflow-y-auto rounded-xl border border-[#c2c9d2] bg-[#e9edf2] p-2 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+                >
+                  {navigationItems.map(({ label, to }) => (
+                    <Link
+                      className="rounded-lg px-3 py-2 text-sm text-[#16324f] hover:bg-[#dfe3e9] hover:text-[#2f80ed] dark:text-white dark:hover:bg-slate-800"
+                      key={to}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      to={to}
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </nav>
+              )}
+            </div>
+          )}
           <button
             aria-label={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
             aria-pressed={isDarkMode}
@@ -115,7 +173,11 @@ function Header({ isDarkMode, setIsDarkMode }: HeaderProps) {
             )}
           </button>
           {user ? (
-            <Button className="rounded-lg px-4 py-2.5" to="/listing-create" variant="primary">
+            <Button
+              className="rounded-lg px-4 py-2.5"
+              to="/listing-create"
+              variant="primary"
+            >
               Add a listing
             </Button>
           ) : (

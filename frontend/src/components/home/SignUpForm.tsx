@@ -93,16 +93,18 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
         className="account-menu__panel absolute right-0 z-20 mt-2 w-[min(20rem,90vw)] rounded-xl border border-[#c2c9d2] bg-[#e9edf2] p-5 shadow-xl dark:border-slate-700 dark:bg-slate-900"
         onSubmit={handleSubmit(onSubmit)}
       >
-        <button
-          className="cursor-pointer text-right"
-          onClick={(event) => {
-            event.preventDefault();
-            onToggle();
-            setRegisterStatus(false);
-          }}
-        >
-          <i className="fa-solid fa-x text-sm text-[#16324f] text-xs dark:text-white"></i>
-        </button>
+        <div className="text-right">
+          <button
+            className="cursor-pointer "
+            onClick={(event) => {
+              event.preventDefault();
+              onToggle();
+              setRegisterStatus(false);
+            }}
+          >
+            <i className="fa-solid fa-x text-sm text-[#16324f] text-xs dark:text-white"></i>
+          </button>
+        </div>
         {!registerStatus ? (
           <>
             {errors.root?.server && (
@@ -117,7 +119,8 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
             </p>
 
             <Input
-              className="mt-5 px-3 py-2.5"
+              className=" px-3 py-2.5"
+              labelClassName="mt-4"
               autoComplete="name"
               error={errors.name?.message}
               label="Name"
@@ -127,7 +130,8 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
             />
 
             <Input
-              className="mt-5 px-3 py-2.5"
+              className=" px-3 py-2.5"
+              labelClassName="mt-4"
               autoComplete="secondname"
               error={errors.second_name?.message}
               label="Middle name"
@@ -139,6 +143,7 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
             />
             <Input
               className="mt-1.5 px-3 py-2.5"
+              labelClassName="mt-4"
               autoComplete="email"
               error={errors.email?.message}
               label="Email"
@@ -164,7 +169,8 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
             </label>
 
             <Input
-              className="mt-5 px-3 py-2.5"
+              className=" px-3 py-2.5"
+              labelClassName="mt-4"
               accept="image/*"
               error={errors.avatar?.message}
               label="Profile image (optional)"
@@ -175,6 +181,7 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
             />
             <Input
               className="mt-1.5 px-3 py-2.5"
+              labelClassName="mt-4"
               autoComplete="new-password"
               error={errors.password?.message}
               label="Password"
@@ -186,6 +193,7 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
             />
             <Input
               className="mt-1.5 px-3 py-2.5"
+              labelClassName="mt-4"
               autoComplete="new-password"
               error={errors.confirm_password?.message}
               label="Confirm Password"
@@ -197,6 +205,7 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
             />
             <Input
               className="mt-1.5 px-3 py-2.5"
+              labelClassName="mt-4"
               autoComplete="birth"
               error={errors.birth_date?.message}
               label="Birth date"
@@ -205,7 +214,7 @@ function SignUpForm({ isOpen, onToggle }: SignUpFormProps) {
                 required: "Birth date is required",
               })}
             />
-            <Button className="mt-5 w-full rounded-lg px-4 py-3" type="submit">
+            <Button className=" w-full rounded-lg px-4 py-3 mt-6" type="submit">
               {!isSubmitting ? "Create account" : "Signing up..."}
             </Button>
           </>

@@ -56,7 +56,7 @@ class ListingViewSet(ModelViewSet):
         listings = Listing.objects.filter(
             longitudes, is_active=True, latitude__gte=south, latitude__lte=north,
             longitude__gte=-180, longitude__lte=180,
-        )
+        ).prefetch_related("property_filters__rental_filter")
         return Response(MapListingSerializer(listings, many=True).data)
 
     def save_listings_with_img(self, request):

@@ -10,8 +10,8 @@ function FakeMap({ overlayText }: FakeMapProps) {
       aria-label="Map preview with rental listings"
     >
       {overlayText && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-950/35 px-6 text-center">
-          <p className="rounded-lg bg-slate-950/70 px-4 py-3 text-base font-semibold text-white shadow-lg">
+        <div className="absolute inset-0 z-10 flex items-center justify-center  px-6 text-center">
+          <p className="rounded-lg bg-[#16324f] px-4 py-3 text-base font-semibold text-white shadow-lg">
             {overlayText}
           </p>
         </div>

@@ -93,15 +93,17 @@ function SignInForm({
           noValidate
           onSubmit={loginForm.handleSubmit(onSubmitLogin)}
         >
-          <button
-            className="cursor-pointer text-right"
-            onClick={(event) => {
-              event.preventDefault();
-              onToggle();
-            }}
-          >
-            <i className="fa-solid fa-x text-sm text-[#16324f] text-xs dark:text-white"></i>
-          </button>
+          <div className="text-right">
+            <button
+              className="cursor-pointer "
+              onClick={(event) => {
+                event.preventDefault();
+                onToggle();
+              }}
+            >
+              <i className="fa-solid fa-x text-sm text-[#16324f] text-xs dark:text-white"></i>
+            </button>
+          </div>
 
           {loginForm.formState.errors.root?.server && (
             <ErrorMessage
@@ -116,13 +118,14 @@ function SignInForm({
             Sign in to manage your rentals.
           </p>
           {loginPrompt && (
-            <p className="mt-3 text-sm font-medium text-[#16324f] dark:text-slate-200">
+            <p className="mt-4 text-sm font-medium text-[#16324f] dark:text-slate-200">
               To add {loginPrompt === "listing" ? "a listing" : "a property"},
               you need to be logged in.
             </p>
           )}
           <Input
             className="mt-1.5 px-3 py-2.5"
+            labelClassName="mt-4"
             autoComplete="email"
             error={loginForm.formState.errors.email?.message}
             label="Email"
@@ -138,6 +141,7 @@ function SignInForm({
           />
           <Input
             className="mt-1.5 px-3 py-2.5"
+            labelClassName="mt-4"
             autoComplete="current-password"
             error={loginForm.formState.errors.password?.message}
             label="Password"

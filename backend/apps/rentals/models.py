@@ -48,7 +48,7 @@ class Listing(models.Model):
     longitude = models.FloatField(null=True)
     building_type = models.CharField(choices=BuildingType.choices)
     is_active = models.BooleanField(default=True)
-    description = models.CharField(max_length=250, default="", null=True)
+    description = models.CharField(max_length=500, default="", null=True)
     price = models.FloatField(validators=[MinValueValidator(0)])
     date_add = models.DateTimeField(auto_now_add=True)
     date_edit = models.DateTimeField(auto_now=True)

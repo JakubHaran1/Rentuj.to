@@ -159,7 +159,7 @@ function CreateListingForm({
           <label className="mt-5 block text-sm font-medium text-[#1f2937] dark:text-slate-200 md:col-span-2">
             Description
             <textarea
-              maxLength={250}
+              maxLength={500}
               rows={5}
               aria-describedby={
                 formCreate.formState.errors.description
@@ -195,9 +195,13 @@ function CreateListingForm({
       />
       <ErrorMessage txt={formCreate.formState.errors.root?.server?.message} />
       {mode === "create" ? (
-        <Button className="rounded-lg px-4 py-2.5" type="submit">Create listing</Button>
+        <Button className="rounded-lg px-4 py-2.5" type="submit">
+          Create listing
+        </Button>
       ) : (
-        <Button className="rounded-lg px-4 py-2.5" type="submit">Update listing</Button>
+        <Button className="rounded-lg px-4 py-2.5" type="submit">
+          Update listing
+        </Button>
       )}
     </form>
   );

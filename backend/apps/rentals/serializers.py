@@ -28,12 +28,6 @@ class MapBoundsSerializer(serializers.Serializer):
         return attrs
 
 
-class MapListingSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Listing
-        fields = ["pk", "title", "city", "price", "latitude", "longitude"]
-
-
 def convert_rental_img(image):
     try:
         return save_img(image.name, image, (1024, 1024), 4000, 4000)
@@ -107,6 +101,18 @@ class PropertyFilterSerializer(serializers.ModelSerializer):
     class Meta:
         model = PropertyFilter
         fields = ["pk", "name", "value"]
+
+
+class MapListingSerializer(serializers.ModelSerializer):
+    filters = PropertyFilterSerializer(
+        many=True, source="property_filters", read_only=True)
+
+    class Meta:
+        model = Listing
+        fields = [
+            "pk", "title", "city", "price", "latitude", "longitude",
+            "description", "filters",
+        ]
 
 
 class ListingSerializer(serializers.ModelSerializer):

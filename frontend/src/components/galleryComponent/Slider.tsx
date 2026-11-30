@@ -40,7 +40,7 @@ function Slider({ imgs }: SliderProps) {
           setIndex(swiper.realIndex);
         }}
         modules={[EffectFade, Navigation, Pagination]}
-        className="h-80 min-h-[320px] w-full md:h-full "
+        className="h-full w-full"
       >
         {imgs.map((img) => (
           <SwiperSlide key={img.pk} className="h-full w-full">
@@ -48,7 +48,7 @@ function Slider({ imgs }: SliderProps) {
               src={img.img}
               alt=""
               onClick={toggleOpen(true)}
-              className="w-full h-[500px] object-cover object-center"
+              className="h-full w-full object-cover object-center"
             />
           </SwiperSlide>
         ))}

@@ -4,6 +4,7 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label?: string;
   ref?: Ref<HTMLInputElement>;
   error?: string;
+  labelClassName?: string;
 };
 
 const baseInputClassName =
@@ -13,6 +14,7 @@ function Input({
   label = "",
   error,
   className = "",
+  labelClassName,
   id,
   type = "text",
   placeholder,
@@ -24,7 +26,7 @@ function Input({
     baseInputClassName,
     type === "file"
       ? "file:mr-3 file:rounded-md file:border-0 file:bg-[#2f80ed] file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white"
-      : "transition placeholder:text-[#9ca3af]",
+      : "transition placeholder:text-[#9ca3af] mt-1.5",
     className,
   ]
     .filter((el) => Boolean(el))
@@ -32,7 +34,7 @@ function Input({
 
   return (
     <label
-      className="block text-sm font-medium text-[#1f2937] dark:text-slate-200"
+      className={`block text-sm mt-full font-medium text-[#1f2937] dark:text-slate-200 mt-3 ${labelClassName}`}
       htmlFor={inputId}
     >
       {label}
