@@ -51,8 +51,6 @@ function UpdateUserPage() {
 
   const onSumbitEdit = async (editData: EditUserType) => {
     const userId = user?.pk;
-    console.log(userId);
-    console.log(user);
 
     if (!userId) {
       updateForm.setError("root.server", {
@@ -77,7 +75,7 @@ function UpdateUserPage() {
         password || confirm_password
           ? { ...profileData, password, confirm_password }
           : { avatar, ...dataToCompare };
-      console.log(avatar);
+
       if (avatar?.length == 0 && Object.values(dataToSend).length === 1) {
         updateForm.setError("root.server", {
           type: "server",
@@ -86,7 +84,7 @@ function UpdateUserPage() {
         setFormState("");
         return;
       }
-      console.log(dataToSend);
+
       await AuthService.editUserData(dataToSend, userId);
       setFormState(editData.email !== user.email ? "email" : "success");
     } catch (error: unknown) {
@@ -210,10 +208,17 @@ function UpdateUserPage() {
         </section>
 
         <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[#c2c9d2] pt-6 sm:flex-row sm:justify-end dark:border-slate-700">
-          <Button className="w-full rounded-lg px-4 py-2.5 sm:w-auto" to="/" variant="secondary">
+          <Button
+            className="w-full rounded-lg px-4 py-2.5 sm:w-auto"
+            to="/"
+            variant="secondary"
+          >
             Cancel
           </Button>
-          <Button className="w-full rounded-lg px-4 py-2.5 sm:w-auto" type="submit">
+          <Button
+            className="w-full rounded-lg px-4 py-2.5 sm:w-auto"
+            type="submit"
+          >
             Save changes
           </Button>
         </div>

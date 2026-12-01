@@ -96,6 +96,7 @@ export type {
   PropertyCoordinatesType,
   MainFiltersType,
   ListingDefaultType,
+  ListingOwnerType,
   ListingFilterAssignmentType,
   ListingFilterType,
   ListingFilterNameType,

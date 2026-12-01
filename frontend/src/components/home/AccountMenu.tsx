@@ -61,13 +61,28 @@ function AccountMenu({ openMenu, setOpenMenu }: AccountMenuProps) {
         <Link className="account-menu__link" to="/my-listings">
           My listings
         </Link>
-        <a className="account-menu__link" href="#write-review">
+        <a
+          aria-disabled="true"
+          className="account-menu__link pointer-events-none opacity-50"
+          href="#write-review"
+          tabIndex={-1}
+        >
           Write a review
         </a>
-        <a className="account-menu__link" href="#report-dispute">
+        <a
+          aria-disabled="true"
+          className="account-menu__link pointer-events-none opacity-50"
+          href="#report-dispute"
+          tabIndex={-1}
+        >
           Report a dispute
         </a>
-        <a className="account-menu__link" href="#agreements">
+        <a
+          aria-disabled="true"
+          className="account-menu__link pointer-events-none opacity-50"
+          href="#agreements"
+          tabIndex={-1}
+        >
           Agreements & documents
         </a>
         <a className="account-menu__link" href="#settings">

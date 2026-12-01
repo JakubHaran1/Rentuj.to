@@ -4,7 +4,7 @@ import { AuthService } from "../../services/authService";
 import { useState } from "react";
 import ErrorMessage from "../../components/common/forms/ErrorMessage";
 
-function ThanksPage() {
+function ChangeEmailPage() {
   const [detail, setDetail] = useState("");
   const [error, setError] = useState("");
 
@@ -15,7 +15,7 @@ function ThanksPage() {
     try {
       if (!uidb64 || !token)
         throw new Error("The email address could not be verified.");
-      const data = await AuthService.activeAccount(uidb64, token);
+      const data = await AuthService.changeEmail(uidb64, token);
       setDetail(data.detail);
       setError("");
     } catch {
@@ -37,7 +37,7 @@ function ThanksPage() {
         );
         return;
       }
-      await AuthService.resendActivationLink(uidb64);
+      await AuthService.changeEmailResend(uidb64);
       setDetail("A verification link has been sent to you.");
       setError("");
     } catch {
@@ -69,15 +69,19 @@ function ThanksPage() {
       )}
       {error ? (
         <form onSubmit={onResendClick}>
-          <Button className="mt-5 rounded-lg px-4 py-2.5">Resend the verification link</Button>
+          <Button className="mt-5 rounded-lg px-4 py-2.5">
+            Resend the verification link
+          </Button>
         </form>
       ) : !detail ? (
         <form onSubmit={onActivationClick}>
-          <Button className="mt-5 rounded-lg px-4 py-2.5">Verify email address</Button>
+          <Button className="mt-5 rounded-lg px-4 py-2.5">
+            Verify email address
+          </Button>
         </form>
       ) : null}
     </section>
   );
 }
 
-export default ThanksPage;
+export default ChangeEmailPage;

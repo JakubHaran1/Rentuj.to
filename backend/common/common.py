@@ -26,6 +26,13 @@ if TYPE_CHECKING:
     from rest_framework.request import Request
 
 
+class NewEmailActivationTokenGenerator(PasswordResetTokenGenerator):
+    key_salt = "apps.users.new_email_token_generation"
+
+    def _make_hash_value(self, user, timestamp):
+        return f"{super()._make_hash_value(user, timestamp)}{user.is_active}{user.new_email}"
+
+
 class ActivationTokenGenerator(PasswordResetTokenGenerator):
     key_salt = "apps.users.activation_token_generator"
 
@@ -34,6 +41,7 @@ class ActivationTokenGenerator(PasswordResetTokenGenerator):
 
 
 activation_token_generator = ActivationTokenGenerator()
+new_email_activation_token_generator = NewEmailActivationTokenGenerator()
 
 
 class UserPasswordResetTokenGenerator(PasswordResetTokenGenerator):

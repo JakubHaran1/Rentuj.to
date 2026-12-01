@@ -12,7 +12,7 @@ from rest_framework.serializers import BaseSerializer
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.permissions import IsAuthenticated
 
-from common import email_generation, user_password_reset_token_generator, activation_token_generator
+from common import email_generation, user_password_reset_token_generator, activation_token_generator, new_email_activation_token_generator
 from .serializers import (
     PasswordResetRequestSerializer,
     UserCreateSerializer,
@@ -65,8 +65,9 @@ class UserViewSet(ModelViewSet):
                 "users/email_change_email.html",
                 "users/email_change_email.txt",
                 "Verify your new email address",
-                "verify-email",
+                "change-email",
                 to_email=instance.new_email,
+                token_generator=new_email_activation_token_generator
             )
         return response
 
@@ -84,27 +85,89 @@ def activate_account(request: Request, uidb64: str, token: str) -> Response:
     if not activation_token_generator.check_token(user, token):
         return Response({"detail": "Link is incorrect or it has been expired"}, status=400)
 
-    if not user.new_email:
-        if user.is_active:
-            return Response({"detail": "Account is already active"})
+    if user.is_active:
+        return Response({"detail": "Account is already active"})
 
-        user.is_active = True
-        user.save(update_fields=["is_active"])
+    user.is_active = True
+    user.save(update_fields=["is_active"])
 
-        return Response({"detail": "Account successfully activated."}, status=200)
+    return Response({"detail": "Account successfully activated."}, status=200)
 
-    if user.new_email != user.email:
-        user.email = user.new_email
-        user.new_email = None
-        user.save(update_fields=["email", "new_email"])
+
+@api_view(["POST"])
+def resend_verification_link(request: Request, uidb64: str) -> Response:
+    try:
+        user_id = force_str(urlsafe_base64_decode(uidb64))
+        email_generation(
+            request,
+            user_id,
+            "users/activation_email.html",
+            "users/activation_email.txt",
+            "Welcome in Rentuj.to, thank you for creating a user account",
+            "activate-account",
+            token_generator=activation_token_generator
+        )
         return Response(
-            {"detail": "Email address successfully changed."},
-            status=200,
+            {"detail": "If an account with that email exists, a reset link has been sent."}, status=200)
+    except (ValidationError, TypeError, ValueError, User.DoesNotExist):
+        return Response({"detail", "We can not resend your email"})
+
+
+@api_view(["POST"])
+def change_email(request: Request, uidb64: str, token: str) -> Response:
+    try:
+        user_id = force_str(urlsafe_base64_decode(uidb64))
+        user = User.objects.get(pk=user_id)
+        if user.new_email is None:
+            return Response({"detail": "There is no pending email action."}, status=400)
+
+    except (ValidationError, TypeError, ValueError, User.DoesNotExist):
+        user.new_email = None
+        return Response({"detail": "Link isn't correct."}, status=400)
+
+    if not new_email_activation_token_generator.check_token(user, token):
+        user.new_email = None
+        return Response({"detail": "Link is incorrect or it has been expired"}, status=400)
+
+    if user.new_email == user.email:
+        user.new_email = None
+        return Response(
+            {"detail": "New email and old email are the same."},
+            status=400,
         )
 
-    return Response({"detail": "There is no pending email change."}, status=400)
+    user.email = user.new_email
+    user.new_email = None
+    user.save(update_fields=["email", "new_email"])
+    return Response(
+        {"detail": "Email address successfully changed."},
+        status=200,
+    )
 
-# def handle_change_email
+
+@api_view(["POST"])
+def resend_change_email_link(request: Request, uidb64: str) -> Response:
+    try:
+        user_id = force_str(urlsafe_base64_decode(uidb64))
+        user = User.objects.get(pk=user_id)
+        if (user.new_email is None):
+            return Response(
+                {"detail": "You haven't yet requested a change of your email address"}, status=404)
+
+        email_generation(
+            request,
+            user.id,
+            "users/email_change_email.html",
+            "users/email_change_email.txt",
+            "Verify your new email address",
+            "change-email",
+            to_email=user.new_email,
+            token_generator=new_email_activation_token_generator
+        )
+        return Response(
+            {"detail": "If an account exsist, a reset link has been sent."}, status=200)
+    except (ValidationError, TypeError, ValueError, User.DoesNotExist):
+        return Response({"detail", "We can not resend your email"})
 
 
 @api_view(["POST"])
@@ -159,25 +222,6 @@ def change_password(
     user.save()
 
     return Response({'detail': "Your password has been changed"}, status=200)
-
-
-@api_view(["POST"])
-def resend_verification_link(request: Request, uidb64: str) -> Response:
-    try:
-        user_id = force_str(urlsafe_base64_decode(uidb64))
-        email_generation(
-            request,
-            user_id,
-            "users/activation_email.html",
-            "users/activation_email.txt",
-            "Welcome in Rentuj.to, thank you for creating a user account",
-            "activate-account",
-            token_generator=activation_token_generator
-        )
-        return Response(
-            {"detail": "If an account with that email exists, a reset link has been sent."}, status=200)
-    except (ValidationError, TypeError, ValueError, User.DoesNotExist):
-        return Response({"detail", "We can not resend your email"})
 
 
 @api_view(["GET"])
