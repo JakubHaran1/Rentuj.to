@@ -8,7 +8,8 @@ from django.urls import reverse
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from rest_framework.test import APIClient
-from common import user_password_reset_token_generator
+
+from common import user_password_reset_token_generator, activation_token_generator
 from apps.rentals.models import BuildingType, Listing
 from .models import User
 
@@ -56,7 +57,7 @@ class ActivationViewTest(TestCase):
         )
 
         uidb64 = urlsafe_base64_encode(force_bytes(user.pk))
-        token = default_token_generator.make_token(user)
+        token = activation_token_generator.make_token(user)
 
         response = self.client.post(
             reverse(
@@ -140,7 +141,8 @@ class ActivationViewTest(TestCase):
         response = client.get(reverse("me"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertCountEqual(response.json()["listings"], [active.pk, inactive.pk])
+        self.assertCountEqual(response.json()["listings"], [
+                              active.pk, inactive.pk])
 
     @override_settings(MEDIA_ROOT="/tmp/test-media")
     def test_img_upload_with_correct_dimensions_when_old_img_doesnt_exsist(self):
