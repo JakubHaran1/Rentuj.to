@@ -29,7 +29,7 @@ import {
 function App() {
   const { pathname } = useLocation();
   const [isDarkMode, setIsDarkMode] = useState(
-    () => window.localStorage.getItem("theme") === "dark",
+    () => window.localStorage.getItem("theme") !== "light",
   );
   useReturnPage();
   useEffect(() => {
