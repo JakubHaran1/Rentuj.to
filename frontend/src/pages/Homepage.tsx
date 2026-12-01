@@ -1,20 +1,8 @@
 import Search from "../components/common/Search";
 import Map from "../components/common/FakeMap";
 import Button from "../components/common/forms/Button";
-// import { useEffect, useState } from "react";
-// import { PropertiesService } from "../services/propertiesService";
-// import type { PropertyDetailType } from "../types";
 
 function HomePage() {
-  // const [properties, setProperties] = useState<PropertyDetailType[]>([]);
-  // useEffect(() => {
-  //   async function getProperties() {
-  //     const propList = await PropertiesService.getListingsList();
-  //     console.log(propList);
-  //     setProperties(propList);
-  //   }
-  //   getProperties();
-  // }, []);
   return (
     <div id="home">
       <section className="grid gap-8 py-12 md:grid-cols-[minmax(0,1fr)_300px] md:items-center md:py-16">

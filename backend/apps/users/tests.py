@@ -1,5 +1,6 @@
 from datetime import date
 import hashlib
+from urllib.parse import urlparse
 
 from django.contrib.auth.tokens import default_token_generator
 from django.core import mail
@@ -9,7 +10,10 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from rest_framework.test import APIClient
 
-from common import user_password_reset_token_generator, activation_token_generator
+from common import (
+    activation_token_generator,
+    user_password_reset_token_generator,
+)
 from apps.rentals.models import BuildingType, Listing
 from .models import User
 
@@ -98,10 +102,85 @@ class ActivationViewTest(TestCase):
         self.assertEqual(self.user.new_email, "activation2@example.com")
         self.assertEqual(len(mail.outbox), 1)
         message = mail.outbox[0]
-        self.assertIn("http://frontend.test/verify-email/", message.body)
+        self.assertIn("http://frontend.test/change-email/", message.body)
         self.assertIn("Verify your new email address",
                       message.alternatives[0][0])
         self.assertEqual(message.to[0], "activation2@example.com")
+
+    def test_change_email_link_updates_email_after_verification(self):
+        client = APIClient()
+        client.force_authenticate(user=self.user)
+        new_email = "changed@example.com"
+
+        update_response = client.patch(
+            reverse("user-detail", kwargs={"pk": self.user.pk}),
+            {"email": new_email},
+            format="json",
+        )
+
+        self.assertEqual(update_response.status_code, 200)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, "resend@example.com")
+        self.assertEqual(self.user.new_email, new_email)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn("http://frontend.test/change-email/", mail.outbox[0].body)
+        self.assertEqual(mail.outbox[0].to, [new_email])
+
+        link = next(
+            part
+            for part in mail.outbox[0].body.split()
+            if part.startswith("http://frontend.test/change-email/")
+        )
+        uidb64, token = urlparse(link).path.rstrip("/").rsplit("/", 2)[-2:]
+        response = self.client.post(
+            reverse(
+                "change-email",
+                kwargs={"uidb64": uidb64, "token": token},
+            )
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(),
+            {"detail": "Email address successfully changed."},
+        )
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, new_email)
+        self.assertIsNone(self.user.new_email)
+
+    def test_change_email_rejects_invalid_token(self):
+        self.user.new_email = "changed@example.com"
+        self.user.save(update_fields=["new_email"])
+        uidb64 = urlsafe_base64_encode(force_bytes(self.user.pk))
+        invalid_token = activation_token_generator.make_token(self.user)
+
+        response = self.client.post(
+            reverse(
+                "change-email",
+                kwargs={"uidb64": uidb64, "token": invalid_token},
+            )
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, "resend@example.com")
+
+    def test_resend_change_email_link_sends_to_pending_email(self):
+        self.user.new_email = "pending@example.com"
+        self.user.save(update_fields=["new_email"])
+        uidb64 = urlsafe_base64_encode(force_bytes(self.user.pk))
+
+        response = self.client.post(
+            reverse(
+                "change-email-resend",
+                kwargs={"uidb64": uidb64},
+            )
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["pending@example.com"])
+        self.assertIn("http://frontend.test/change-email/", mail.outbox[0].body)
 
     def test_get_user(self):
         client = APIClient()

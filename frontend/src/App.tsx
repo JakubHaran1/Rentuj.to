@@ -18,7 +18,8 @@ import MapPage from "./pages/listings/MapPage";
 import MyListingPage from "./pages/listings/MyListingsPage";
 import SavedListings from "./pages/listings/SavedListings";
 import PasswordChangePage from "./pages/static_pages/PasswordChangePage";
-import ThanksPage from "./pages/static_pages/ThanksPage";
+import ActivationAccountPage from "./pages/static_pages/ActivationAccountPage";
+import ChangeEmailPage from "./pages/static_pages/ChangeEmailPage.tsx";
 
 import {
   SAVED_LISTINGS_KEY,
@@ -28,7 +29,7 @@ import {
 function App() {
   const { pathname } = useLocation();
   const [isDarkMode, setIsDarkMode] = useState(
-    () => window.localStorage.getItem("theme") !== "dark",
+    () => window.localStorage.getItem("theme") === "dark",
   );
   useReturnPage();
   useEffect(() => {
@@ -51,9 +52,12 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route
             path="/activate-account/:uidb64/:token"
-            element={<ThanksPage />}
+            element={<ActivationAccountPage />}
           />
-          <Route path="/verify-email/:uidb64/:token" element={<ThanksPage />} />
+          <Route
+            path="/change-email/:uidb64/:token"
+            element={<ChangeEmailPage />}
+          />
           <Route
             path="/password-reset/:uidb64/:token"
             element={<PasswordChangePage />}

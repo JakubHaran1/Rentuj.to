@@ -92,6 +92,18 @@ export const AuthService = {
     );
     return resp.data;
   },
+  async changeEmail(
+    uidb64: string,
+    token: string,
+  ): Promise<{ detail: string }> {
+    const resp = await publicApi.post(`users/change-email/${uidb64}/${token}`);
+    return resp.data;
+  },
+  async changeEmailResend(uidb64: string): Promise<{ detail: string }> {
+    const resp = await publicApi.post(`users/change-email-resend/${uidb64}`);
+    return resp.data;
+  },
+
   async editUserData(
     data: Partial<EditUserType>,
     userId: string,
@@ -111,7 +123,7 @@ export const AuthService = {
   },
 
   async resendActivationLink(uidb64: string): Promise<{ detail: string }> {
-    const resp = await publicApi.post(`users/activate/${uidb64}`);
+    const resp = await publicApi.post(`users/activate-resend/${uidb64}`);
     return resp.data;
   },
 };

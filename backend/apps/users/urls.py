@@ -6,8 +6,10 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from .views import (
     UserViewSet,
     activate_account,
+    change_email,
     change_password,
     forget_password,
+    resend_change_email_link,
     resend_verification_link,
     return_logged_user
 )
@@ -30,9 +32,19 @@ urlpatterns = [
         name="activate-account",
     ),
     path(
-        "activate/<uidb64>",
+        "activate-resend/<uidb64>",
         resend_verification_link,
         name="resend-verification-link",
+    ),
+    path(
+        "change-email/<uidb64>/<token>",
+        change_email,
+        name="change-email",
+    ),
+    path(
+        "change-email-resend/<uidb64>",
+        resend_change_email_link,
+        name="change-email-resend",
     ),
     path(
         "me",
