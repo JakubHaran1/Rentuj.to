@@ -15,11 +15,11 @@ import { handleDrfGetError } from "../../services/helpers";
 import ErrorMessage from "../../components/common/forms/ErrorMessage";
 
 import type { ListingDefaultType } from "../../types/propertyTypes";
-import Button from "../../components/common/forms/Button";
 import { useUserContext } from "../../components/context/UserContext";
 import Slider from "../../components/galleryComponent/Slider";
 import ListingMap from "../../components/listings/ListingMap";
 import FakeMap from "../../components/common/FakeMap";
+import UserInfo from "../../components/common/UserInfo";
 
 function RentalsDetailPage() {
   const { pk } = useParams();
@@ -184,14 +184,8 @@ function RentalsDetailPage() {
                   {rentalOffert.price} PLN
                 </p>
               </div>
-              <Button
-                className="mt-5 rounded-lg px-4 py-2.5 min-[385px]:mt-0"
-                type="button"
-                variant="primary"
-              >
-                Send a message to owner
-              </Button>
             </div>
+            <UserInfo user={rentalOffert.owner} />
           </div>
         </div>
       )}

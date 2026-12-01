@@ -13,13 +13,15 @@ type HeaderProps = {
   setIsDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
+const disabledLinkClassName = "pointer-events-none opacity-50";
+
 const navigationItems = [
-  { label: "My listings", to: "/my-listings" },
-  { label: "Saved", to: "/saved" },
-  { label: "Messages", to: "#messages" },
-  { label: "Reviews", to: "#reviews" },
-  { label: "Disputes", to: "#disputes" },
-  { label: "Agreements", to: "#agreements" },
+  { label: "My listings", to: "/my-listings", disabled: false },
+  { label: "Saved", to: "/saved", disabled: false },
+  { label: "Messages", to: "#messages", disabled: true },
+  { label: "Reviews", to: "#reviews", disabled: true },
+  { label: "Disputes", to: "#disputes", disabled: true },
+  { label: "Agreements", to: "#agreements", disabled: true },
 ] as const;
 
 function Header({ isDarkMode, setIsDarkMode }: HeaderProps) {
@@ -79,10 +81,12 @@ function Header({ isDarkMode, setIsDarkMode }: HeaderProps) {
           aria-label="Main navigation"
         >
           {user &&
-            navigationItems.map(({ label, to }) => (
+            navigationItems.map(({ label, to, disabled }) => (
               <Link
-                className="whitespace-nowrap text-[#16324f] hover:text-[#2f80ed] dark:text-white"
+                aria-disabled={disabled}
+                className={`whitespace-nowrap text-[#16324f] hover:text-[#2f80ed] dark:text-white ${disabled ? disabledLinkClassName : ""}`}
                 key={to}
+                tabIndex={disabled ? -1 : undefined}
                 to={to}
               >
                 {label}
@@ -122,11 +126,13 @@ function Header({ isDarkMode, setIsDarkMode }: HeaderProps) {
                   aria-label="Main navigation"
                   className="absolute  top-full z-30 mt-2 flex w-56 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] flex-col gap-1 overflow-y-auto rounded-xl border border-[#c2c9d2] bg-[#e9edf2] p-2 shadow-lg dark:border-slate-700 dark:bg-slate-900"
                 >
-                  {navigationItems.map(({ label, to }) => (
+                  {navigationItems.map(({ label, to, disabled }) => (
                     <Link
-                      className="rounded-lg px-3 py-2 text-sm text-[#16324f] hover:bg-[#dfe3e9] hover:text-[#2f80ed] dark:text-white dark:hover:bg-slate-800"
+                      aria-disabled={disabled}
+                      className={`rounded-lg px-3 py-2 text-sm text-[#16324f] hover:bg-[#dfe3e9] hover:text-[#2f80ed] dark:text-white dark:hover:bg-slate-800 ${disabled ? disabledLinkClassName : ""}`}
                       key={to}
                       onClick={() => setIsMobileMenuOpen(false)}
+                      tabIndex={disabled ? -1 : undefined}
                       to={to}
                     >
                       {label}
